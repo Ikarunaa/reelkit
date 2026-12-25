@@ -1,0 +1,213 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>One edit takes</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  :root { --bg: #edebf0; --ink: #0d0c10; --red: #f5143a; }
+  * { margin: 0; box-sizing: border-box; }
+  body, #root { width: 1080px; height: 1920px; background: var(--bg); overflow: hidden; }
+  #root { position: relative; font-family: Inter, sans-serif; font-weight: 900; color: var(--ink); }
+  #film, #world { position: absolute; inset: 0; }
+  .t { position: absolute; white-space: nowrap; line-height: 1; letter-spacing: -0.055em; z-index: 4; }
+  .ch { display: inline-block; } .dot { color: var(--red); }
+  .c { left: 0; width: 1080px; text-align: center; }
+  .l { left: 104px; } .r { right: 104px; text-align: right; }
+  .tiny { font-size: 68px; } .mid { font-size: 116px; } .big { font-size: 172px; }
+  .count { font-family: "JetBrains Mono", monospace; font-weight: 400; font-size: 64px; letter-spacing: -0.06em; }
+  .giant { z-index: 1; color: var(--red); letter-spacing: -0.07em; bottom: 1062px; transform-origin: 50% 100%; }
+  .half { display: block; } .half + .half { position: absolute; inset: 0; }
+  #half0 { clip-path: polygon(0 -20%, 100% -20%, 100% 38%, 0 70%); }
+  #half1 { clip-path: polygon(0 70%, 100% 38%, 100% 130%, 0 130%); }
+  #subject { position: absolute; left: 40px; top: 700px; width: 1000px; height: 1000px; z-index: 2; }
+  #actor { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .paint { position: absolute; inset: -240px; z-index: 0; clip-path: circle(0px at 0 0); }
+  .bar { position: absolute; bottom: 350px; width: 26px; height: 340px; border-radius: 13px; background: #2c66ff; transform-origin: 50% 100%; z-index: 5; opacity: 0; }
+  .chip { position: absolute; height: 124px; line-height: 116px; border-radius: 34px; background: var(--ink); color: #fff; font-size: 84px; letter-spacing: -0.05em; text-align: center; white-space: nowrap; z-index: 5; opacity: 0; }
+  #track { left: 190px; top: 1390px; width: 700px; overflow: hidden; }
+  #fill { position: absolute; inset: 0; background: var(--red); transform-origin: 0 50%; }
+  #saved { position: relative; opacity: 0; font-size: 72px; }
+  #cta { left: 240px; top: 1290px; width: 600px; font-size: 76px; }
+  .fx { position: absolute; left: 0; top: 0; overflow: visible; } .full { width: 1080px; height: 1920px; }
+  .sq { position: absolute; left: 0; top: 0; border: 5px solid var(--red); border-radius: 28%; z-index: 5; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920" data-motion-blur="on">
+  <div id="film">
+    <div id="world" data-layout-allow-overflow data-layout-allow-overlap>
+      <!-- colour washes, in the order they sweep across; the last one is the background again -->
+      <div class="paint" style="background:#ffb21f" data-layout-ignore></div>
+      <div class="paint" style="background:#2c66ff" data-layout-ignore></div>
+      <div class="paint" style="background:#f5143a" data-layout-ignore></div>
+      <div class="paint" style="background:#edebf0" data-layout-ignore></div>
+      <div id="subject"><video id="actor" class="clip" muted playsinline data-start="0" data-duration="30" data-track-index="1" src="assets/subject.webm"></video></div>
+
+      <div class="t c mid" id="hook" style="top:300px">one edit takes</div>
+      <div class="t c big" id="undo1" style="top:428px">cut. undo.</div>
+      <div class="t c big" id="undo2" style="top:584px">cut. undo.</div>
+
+      <div class="t l tiny" id="stuck" style="top:470px">you're stuck</div>
+      <div class="t c giant" id="editing" style="font-size:272px">editing</div>
+      <div class="t r tiny" id="night" style="top:470px">all night.</div>
+
+      <div class="t c mid" id="crew" style="top:500px">so get a crew,</div>
+      <div class="t c mid" id="code" style="top:500px">made of code.</div>
+
+      <div class="t c giant" id="j0" style="font-size:430px"><span class="half" id="half0">cuts</span><span class="half" id="half1" aria-hidden="true">cuts</span></div>
+      <div class="t c giant" id="j1" style="font-size:240px">captions</div>
+      <div class="t c giant" id="j2" style="font-size:315px">sound</div>
+      <div class="t c giant" id="j3" style="font-size:322px">colour</div>
+      <div class="t c giant" id="j4" style="font-size:280px">motion</div>
+      <div class="t c giant" id="j5" style="font-size:308px">export</div>
+      <div class="t l count" id="c0" style="top:404px">1/6</div><div class="t r tiny" id="d0" style="top:400px">zero gaps.</div>
+      <div class="t l count" id="c1" style="top:404px">2/6</div><div class="t r tiny" id="d1" style="top:400px">every word.</div>
+      <div class="t l count" id="c2" style="top:404px">3/6</div><div class="t r tiny" id="d2" style="top:400px">on beat.</div>
+      <div class="t l count" id="c3" style="top:404px">4/6</div><div class="t r tiny" id="d3" style="top:400px">any mood.</div>
+      <div class="t l count" id="c4" style="top:404px">5/6</div><div class="t r tiny" id="d4" style="top:400px">never still.</div>
+      <div class="t l count" id="c5" style="top:404px">6/6</div><div class="t r tiny" id="d5" style="top:400px">post-ready.</div>
+
+      <div class="chip word" id="w0" style="left:166px;top:1370px;width:266px">even</div>
+      <div class="chip word" id="w1" style="left:452px;top:1370px;width:170px">on</div>
+      <div class="chip word" id="w2" style="left:642px;top:1370px;width:272px">mute</div>
+      <div class="chip" id="track"><div id="fill"></div><div id="saved">exported</div></div>
+
+      <div class="t c mid" id="same" style="top:300px">same edit,</div>
+      <div class="t c" id="done" style="top:410px;font-size:250px">done.</div>
+      <div class="t c tiny" id="coffee" style="top:668px">coffee's still hot.</div>
+
+      <div class="t c mid" id="now" style="top:380px">now go make</div>
+      <div class="t c giant" id="more" style="font-size:390px" data-layout-allow-occlusion>more</div>
+      <!-- the call to action: change these words to yours -->
+      <div class="chip" id="cta">save this one</div>
+      <div class="t c mid" id="hook2" style="top:300px">one edit takes</div>
+    </div>
+  </div>
+  <!--SFX-->
+</div>
+<script src="assets/blobreel.js"></script>
+<script>
+  const tl = gsap.timeline({ paused: true }), b = n => n * 0.48784;           // 123 BPM: b(4) = beat 4 in seconds
+  const T = Object.fromEntries([...document.querySelectorAll(".t:not(.giant)")].map(e => [e.id, split(e)]));
+  const cam = camera(tl, "#world", [540, 800, 1.32]);
+  const sit = (at, k = .05) => tl.fromTo("#subject", { scaleY: 1 - k, scaleX: 1 + k * .6 }, { scaleY: 1, scaleX: 1, transformOrigin: "50% 97%", duration: .5, ease: "elastic.out(1,.45)", immediateRender: false }, at);
+  const pop = (q, at, out) => { tl.fromTo(q, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(2.4)" }, at); tl.to(q, { opacity: 0, scale: .8, duration: .14, ease: "power2.in" }, out); };
+
+  // 0-8: the problem
+  cam.move([540, 960, 1], b(.5), .6).drift([540, 930, 1.05], b(.5) + .6, b(8) - b(.5) - .6);
+  typeOn(tl, T.undo1.slice(0, 4), b(4)); typeOn(tl, T.undo1.slice(5), b(5));
+  typeOn(tl, T.undo2.slice(0, 4), b(6)); typeOn(tl, T.undo2.slice(5), b(7) - .06);
+  squares(tl, 560, 480, b(4), 5, 2); squares(tl, 780, 640, b(6), 5, 5);
+  const lead = blob(tl, { size: 200, x: -160, y: 930 });
+  tl.set(lead.el, { scale: 1 }, b(4.9));
+  lead.to(b(5), .55, { x: 128, y: 930 }, "back.out(1.6)").look(b(5.6), 9, -2).blink(b(6.5)).blink(b(7));
+
+  // 8-16: stuck
+  peel(tl, T.hook, b(7.6), .012); peel(tl, T.undo1, b(7.6), .012); peel(tl, T.undo2, b(7.6), .012);
+  giant(tl, "#editing", b(8.5), b(16)); sit(b(8.6));
+  typeOn(tl, T.stuck, b(9), .03, .6); typeOn(tl, T.night, b(10), .03, .6);
+  lead.cross(b(10), true).hop(b(10));
+  cam.drift([540, 940, 1.03], b(8), b(4)).move([540, 900, 1.12], b(12), .4); lead.to(b(12), .4, { x: 196 });
+  cam.drift([540, 890, 1.17], b(12) + .4, b(3) - .4).move([540, 960, 1], b(15), .45); lead.to(b(15), .45, { x: 128 });
+  cam.drift([540, 940, 1.04], b(15) + .45, b(8) - .45);
+  peel(tl, T.stuck, b(15.4)); peel(tl, T.night, b(15.4));
+
+  // 16-23: the idea
+  lead.cross(b(16), false).look(b(16), 0, -6);
+  streak(tl, [128, 930], [540, 330], b(16.2)); lead.to(b(16.2), .45, { x: 540, y: 330 }, "power3.inOut");
+  ring(tl, 540, 330, b(17.05)); typeOn(tl, T.crew, b(18));
+  zap(tl, 130, 480, 820, 160, b(21.7), .42);
+  tl.set("#crew", { opacity: 0 }, b(22)).fromTo("#code", { opacity: 0 }, { opacity: 1, duration: .01 }, b(22))
+    .fromTo("#code", { scale: 1.18 }, { scale: 1, duration: .35, ease: "back.out(2)", immediateRender: false }, b(22));
+  lead.hop(b(22));
+
+  // 23-28: the crew lines up
+  const X = [170, 318, 466, 614, 762, 910], ROW = 270;
+  const cols = [["#85858f"], ["#2c66ff", 15], ["#ff8a1f"], ["#17a65a"], ["#8a5638"]];
+  const crew = [lead, ...cols.map(([color, tri = 0], i) => blob(tl, { color, tri, seed: 3 + i * 2.3, size: 140, x: X[i + 1], y: ROW }))];
+  const rest = i => i ? 1 : .7;
+  cam.move([540, 900, 1.05], b(23), .45).drift([540, 960, 1], b(23) + .45, b(5) - .45);
+  lead.to(b(23.6), .35, { x: X[0], y: ROW, scale: rest(0) });
+  crew.slice(1).forEach((m, i) => m.pop(b(24 + i * .5)).blink(b(26.5)));
+  peel(tl, T.code, b(27));
+
+  // 28-40: six jobs, two beats each. Every mascot leaves the row, does its job, comes back.
+  const jobs = [
+    m => { // cuts: slices the word, then closes the gap
+      m.to(b(28.45), .12, { x: 60, y: 810 }).to(b(28.76), .13, { x: 1020, y: 570 }, "power2.in").to(b(29.2), .24, { x: X[0], y: ROW });
+      tl.to("#half0", { x: 44, y: -34, rotation: 1.5, duration: .12, ease: "expo.out" }, b(28.95)).to("#half1", { x: -44, y: 26, rotation: -1.5, duration: .12, ease: "expo.out" }, b(28.95))
+        .to("#half0,#half1", { x: 0, y: 0, rotation: 0, duration: .13, ease: "power4.in" }, b(29.32));
+    },
+    m => { // captions: bounces from word to word
+      const wx = [299, 537, 778];
+      m.to(b(30.15), .12, { x: wx[0], y: 1284 });
+      wx.forEach((x, i) => {
+        const at = b(30.4 + i * .33);
+        if (i) m.to(at - .15, .08, { x: (x + wx[i - 1]) / 2, y: 1200 }, "power1.out").to(at - .07, .07, { x, y: 1284 }, "power1.in");
+        pop("#w" + i, at, b(31.95)); tl.set("#w" + i, { backgroundColor: RED }, at);
+        if (i < 2) tl.set("#w" + i, { backgroundColor: "#0d0c10" }, at + b(.33));
+      });
+      m.to(b(31.72), .13, { x: X[1], y: ROW });
+    },
+    m => [32.5, 33, 33.5].forEach(k => m.hop(b(k), 40, .2)),   // sound: the bars and letters below follow the beat
+    m => { // colour: repaints the room from where it stands
+      document.querySelectorAll(".paint").forEach((p, i) => tl.fromTo(p, { clipPath: `circle(0px at ${X[3] + 240}px ${ROW + 240}px)` }, { clipPath: `circle(2300px at ${X[3] + 240}px ${ROW + 240}px)`, duration: .5, ease: "power1.in" }, b([34.35, 34.95, 35.55, 36.05][i])));
+      tl.set("#j3", { color: "#fff" }, b(34.7)).set("#c3,#d3,#d3 .dot", { color: "#fff" }, b(35.4)).set(".paint", { opacity: 0 }, b(38));
+      [34.35, 34.95, 35.55].forEach(k => m.hop(b(k), 34, .24));
+    },
+    m => { // motion: laps the character while the letters flip
+      m.to(b(36.45), .2, { x: 990, y: 900 }, "power1.in").to(b(36.45) + .2, .2, { x: 540, y: 1560 }, "none").to(b(36.45) + .4, .2, { x: 90, y: 900 }, "none").to(b(36.45) + .6, .2, { x: X[4], y: ROW }, "power2.out");
+      tl.to(split("#j4"), { keyframes: [{ y: -90, rotation: 180, ease: "power2.out", duration: .2 }, { y: 0, rotation: 360, ease: "bounce.out", duration: .3 }], stagger: .035 }, b(36.75));
+    },
+    m => { // export: pushes the bar to the end
+      pop("#track", b(38), b(39.92));
+      m.to(b(38.02), .15, { x: 200, y: 1306 }).to(b(38.35), .28, { x: 870 }, "power1.inOut").to(b(39.55), .2, { x: X[5], y: ROW });
+      tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 1, duration: .28, ease: "power1.inOut" }, b(38.35)).fromTo("#saved", { opacity: 0 }, { opacity: 1, duration: .08 }, b(38.85));
+    },
+  ];
+  jobs.forEach((job, i) => {
+    const at = b(28 + 2 * i), end = b(30 + 2 * i);
+    giant(tl, "#j" + i, at, end); sit(at, .03);
+    typeOn(tl, T["c" + i], at + .05, .04, .5); typeOn(tl, T["d" + i], at + .05, .016, .4);
+    peel(tl, T["c" + i], end - .36, .01); peel(tl, T["d" + i], end - .3, .005);
+    crew[i].to(at, .2, { scale: rest(i) * 1.3 }, "back.out(3)"); job(crew[i]);
+    crew[i].to(end - .15, .15, { scale: rest(i) });
+    cam.move([540 + (i % 2 ? 14 : -14), 930, 1.05], at, .28).drift([540, 950, 1.01], at + .28, end - at - .28);
+  });
+  const bars = Array.from({ length: 18 }, (_, i) => { const d = document.createElement("div"); d.className = "bar"; d.style.left = 187 + i * 40 + "px"; $("#world").append(d); return d; });
+  const wave = split("#j2");
+  draws.push(t => {                                                         // sound: everything pulses on the half beat
+    const n = t / b(1), on = n > 32 && n < 34, half = Math.floor(n * 2), hit = Math.exp(-4 * (n * 2 - half));
+    const inOut = Math.min(1, (n - 32) * 4, (34 - n) * 5);
+    bars.forEach((d, i) => { d.style.opacity = on ? 1 : 0; if (on) d.style.transform = `scaleY(${inOut * (.12 + (.25 + .75 * hash(i, half)) * (.35 + .65 * hit))})`; });
+    wave.forEach((c, i) => c.style.transform = on ? `translateY(${-46 * hit * hash(i + 40, half)}px) scaleY(${1 + .12 * hit})` : "none");
+  });
+
+  // 40-51: the payoff
+  const FX = [118, 250, 385, 695, 830, 962], FY = [1590, 1665, 1710, 1710, 1665, 1590];
+  crew.forEach((m, i) => m.to(b(40) + i * .06, .5, { x: FX[i] }, "none").to(b(40) + i * .06, .5, { y: FY[i], scale: i ? 1.12 : .78 }, "bounce.out").look(b(41), (540 - FX[i]) / 60, -7).blink(b(43.5 + i * .3)));
+  cam.move([540, 985, .98], b(40), .4).drift([540, 960, 1.02], b(40) + .4, b(6) - .4);
+  typeOn(tl, T.same, b(41)); typeOn(tl, T.done, b(42.5), .05); sit(b(42.6), .03);
+  squares(tl, 860, 520, b(43), 5, 9); ring(tl, 540, 540, b(43));
+  crew.forEach((m, i) => m.hop(b(44.5) + i * .05, 60));
+  typeOn(tl, T.coffee, b(46), .022, .6);
+  cam.move([540, 930, 1.06], b(46), .3).drift([540, 940, 1.09], b(46) + .3, b(5) - .3);
+  ["same", "done", "coffee"].forEach(k => peel(tl, T[k], b(50.3), .012));
+
+  // 51-58: the ask, with the whole crew round the chair
+  cam.move([540, 960, 1], b(51), .45).drift([540, 950, 1.03], b(51) + .45, b(7) - .45);
+  typeOn(tl, T.now, b(51.5)); giant(tl, "#more", b(52.5), b(58.4)); sit(b(52.6));
+  const GX = [150, 118, 330, 750, 962, 930], GY = [1330, 1590, 1660, 1660, 1590, 1330];
+  crew.forEach((m, i) => { m.to(b(53) + i * .05, .4, { x: GX[i], y: GY[i], scale: i ? 1.2 : .86 }, "back.out(1.6)").look(b(54), (540 - GX[i]) / 60, -6); });
+  [54.5, 55.5, 56.5, 57.5].forEach((k, j) => crew.forEach((m, i) => (i + j) % 2 && m.hop(b(k), 60, .42)));
+  pop("#cta", b(55), b(58.6));
+  [56, 57].forEach(k => tl.fromTo("#cta", { scale: 1.08 }, { scale: 1, duration: .3, ease: "power2.out", immediateRender: false }, b(k)));
+
+  // 58-61.5: back to the first frame, so the loop has no seam
+  peel(tl, T.now, b(58.2), .012);
+  crew.forEach((m, i) => m.to(b(58.6) + i * .04, .35, { x: i < 3 ? -160 : 1240 }, "back.in(1.4)"));
+  typeOn(tl, T.hook2, b(59.4));
+  cam.move([540, 800, 1.32], b(59.4), .9);
+
+  clock(tl, 30);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body></html>

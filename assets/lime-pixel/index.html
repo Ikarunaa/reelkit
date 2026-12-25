@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Make them stay</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/pixelreel.js"></script>
+<style>
+@font-face { font-family: Limepixel; src: url(assets/fonts/Limepixel.ttf); }
+:root { --lime: #d4ff00; --ink: #222; --grey: #767676; --ghost: #cfcfcf; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #fff; font-family: Limepixel, monospace; color: var(--ink); letter-spacing: -0.035em; line-height: 1; }
+#film, #world, .area, .abs { position: absolute; }
+#film { inset: 0; }
+#world { left: 0; top: 0; width: 1080px; height: 1920px; }
+.area { width: 1080px; height: 1920px; }
+.c { left: 0; width: 1080px; text-align: center; white-space: nowrap; }
+.small { font-size: 92px; } .hero { font-size: 200px; } .ghost { color: var(--ghost); }
+.ch { display: inline-block; }
+.dot { width: .15em; height: .15em; background: var(--lime); margin-left: .07em; }
+.tagbox { position: absolute; background: var(--lime); color: #000; font-size: 88px; padding: 16px 34px 24px; white-space: nowrap; }
+.tick { position: absolute; right: 0; top: 0; width: 18px; height: 18px; background: var(--lime); }
+.px { position: absolute; left: 0; top: 0; background: var(--lime); }
+.corner { position: absolute; width: 90px; height: 90px; }
+.corner.bl { border-left: 14px solid var(--lime); border-bottom: 14px solid var(--lime); }
+.corner.tr { border-right: 14px solid var(--lime); border-top: 14px solid var(--lime); }
+.barx { position: absolute; height: 216px; } .barx .fill { position: absolute; inset: 0; background: var(--lime); }
+.barx.pale .fill { background: #eeffa0; }
+.barx .lab { position: absolute; inset: 0; display: flex; align-items: center; gap: 36px; padding: 0 44px; font-size: 112px; color: #000; white-space: nowrap; }
+.barx svg { width: 112px; height: 112px; flex: none; } .barx .lab span { padding-bottom: 10px; }
+.row { position: absolute; left: 90px; white-space: nowrap; font-size: 104px; transform-origin: 0 50%; }
+.mark { position: absolute; left: 0; top: 24px; width: 40px; height: 70px; } .mark svg { height: 70px; }
+#phone { left: 250px; top: 690px; width: 580px; height: 1160px; background: #161616; border-radius: 84px; padding: 20px; box-shadow: inset 0 0 0 3px #3b3b3b, inset 0 0 22px #000; }
+#screen { position: relative; width: 540px; height: 1120px; border-radius: 66px; overflow: hidden; background: #fff; }
+#shadow { left: 130px; top: 1790px; width: 820px; height: 120px; background: radial-gradient(closest-side, rgba(0,0,0,.34), rgba(0,0,0,0)); }
+.card { position: absolute; left: 0; width: 540px; height: 1120px; overflow: hidden; }
+.card > *, .card .side svg, .hill { position: absolute; }
+.card .subj svg { display: block; width: 100%; }
+.card .side { right: 26px; top: 520px; width: 64px; } .card .side svg { position: static; display: block; width: 64px; height: 64px; margin-bottom: 44px; }
+.card .who { left: 30px; bottom: 128px; font-size: 46px; white-space: nowrap; }
+.card .cap { left: 30px; height: 20px; opacity: .8; } .card .prog { left: 0; bottom: 0; height: 14px; }
+.card .top { left: 0; width: 540px; top: 44px; text-align: center; font-size: 42px; }
+#cnt { left: 0; width: 540px; top: 700px; text-align: center; font-size: 170px; color: #000; }
+.strike { position: absolute; left: -14px; right: -14px; top: 50%; height: 16px; background: #000; transform-origin: 0 50%; }
+.col { position: absolute; bottom: 0; width: 62px; height: 100%; background: #222; transform-origin: 50% 100%; }
+.thumb { position: absolute; width: 172px; height: 172px; display: grid; place-items: center; } .thumb svg { width: 104px; height: 104px; }
+#glow { left: -10px; top: 660px; width: 1100px; height: 1100px; background: radial-gradient(closest-side, rgba(212,255,0,.75), rgba(212,255,0,0)); }
+.tile { position: absolute; inset: -4px; display: grid; place-items: center; } .tile svg { width: 470px; }
+.cell { position: absolute; top: 0; width: 116px; height: 170px; background: #ededed; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920" data-motion-blur="on">
+  <div id="film" class="clip" data-start="0" data-duration="30" data-track-index="0">
+    <div id="world" data-layout-allow-overflow>
+      <!-- A: the phone -->
+      <div class="area" id="A" style="left:0;top:0">
+        <div class="abs" id="glow"></div>
+        <div class="abs" id="burst" style="left:540px;top:860px"></div><div class="abs" id="burst2" style="left:540px;top:860px"></div>
+        <div id="a1">
+          <div class="abs c small" id="a1s" style="top:384px">you've got</div>
+          <div class="abs c hero" id="a1h" style="top:496px;font-size:176px" data-layout-allow-occlusion>3 seconds.</div>
+          <div class="corner bl" id="k1" style="left:66px;top:626px"></div><div class="corner tr" id="k2" style="left:946px;top:450px"></div>
+          <div class="tagbox" id="a1t" style="left:96px;top:236px">Heads up!</div>
+        </div>
+        <div id="a2">
+          <div class="abs c small" id="a2s" style="top:306px">put it</div>
+          <div class="abs c hero" id="a2h" style="top:404px;font-size:290px" data-layout-allow-occlusion>first.</div>
+        </div>
+        <div class="abs" id="shadow"></div>
+        <div class="abs" id="phone"><div id="screen"><div class="abs" id="feed" style="inset:0"></div></div></div>
+        <div class="tagbox" id="n1" style="left:90px;top:850px">no logo<div class="strike"></div></div>
+        <div class="tagbox" id="n2" style="left:500px;top:1050px">no hello<div class="strike"></div></div>
+        <div class="tagbox" id="n3" style="left:90px;top:1260px">no "wait for it"<div class="strike"></div></div>
+      </div>
+      <!-- V: bars, above the phone -->
+      <div class="area" id="V" style="left:0;top:-2800px">
+        <div class="abs c ghost" id="vs" data-layout-allow-overlap data-layout-ignore style="top:170px;font-size:520px">vs</div>
+        <div class="abs c small" id="v1" style="top:710px">to beat the scroll</div>
+        <div class="barx" id="b1" style="left:60px;top:860px;width:900px"><div class="fill"></div><div class="lab"><i data-icon="heart"></i><span>your video</span></div></div>
+        <div class="barx pale" id="b2" style="left:90px;top:1130px;width:930px"><div class="fill"></div><div class="lab"><i data-icon="heartLine"></i><span>the next one</span></div></div>
+        <div class="barx pale" id="b3" style="left:60px;top:1400px;width:900px"><div class="fill"></div><div class="lab"><i data-icon="cat"></i><span>a cat video</span></div></div>
+      </div>
+      <!-- Q: the list -->
+      <div class="area" id="Q" style="left:2000px;top:0">
+        <div class="abs ghost" id="qm" data-layout-ignore style="left:745px;top:200px;font-size:440px">?</div>
+        <div class="abs small" id="q1" style="left:90px;top:360px">what makes</div><div class="abs small" id="q2" style="left:90px;top:462px">someone stay</div>
+        <div class="abs" id="list" style="left:90px;top:660px;width:900px;height:580px">
+          <div class="mark"><i data-icon="triangle"></i></div>
+          <div class="row" style="top:0">a bold claim</div><div class="row" style="top:150px">a clear promise</div>
+          <div class="row" style="top:300px">a small mystery</div><div class="row" style="top:450px">the payoff</div>
+        </div>
+        <div class="abs" id="cols" style="left:96px;top:1390px;width:888px;height:350px"></div>
+           <div class="tagbox" id="qt" style="left:560px;top:1235px">this one</div>
+      </div>
+      <!-- C: every beat -->
+      <div class="area" id="C" style="left:2000px;top:2400px">
+        <div class="abs c small" id="c1" style="top:226px;font-size:86px">then change something</div>
+        <div class="abs c hero" id="c2" style="top:340px;font-size:176px">every beat.</div>
+        <div class="abs" id="tiles" style="left:92px;top:580px;width:896px;height:880px;overflow:hidden"></div>
+        <div class="abs" id="strip" style="left:92px;top:1510px;width:896px;height:170px"><div class="abs" id="head" style="left:0;top:-12px;width:116px;height:194px;border:12px solid var(--lime)"></div></div>
+      </div>
+      <!-- E: end card -->
+      <div class="area" id="E" style="left:-1900px;top:2400px">
+        <div class="abs c small" id="e1" style="top:370px;font-size:120px">make them</div>
+        <div class="abs c hero" id="e2" style="top:470px;font-size:330px">stay.</div>
+        <div class="corner bl" id="k3" style="left:100px;top:720px"></div><div class="corner tr" id="k4" style="left:890px;top:340px"></div>
+        <div class="abs" id="wall" style="left:86px;top:1090px;width:908px;height:540px"></div>
+           <div class="tagbox" id="et" style="left:350px;top:850px;font-size:104px">go film one</div>
+      </div>
+    </div>
+  </div>
+<!--SFX-->
+<!--/SFX-->
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+const b = (n) => n * 0.48784; // 123 BPM: every cue is written in beats
+document.querySelectorAll("[data-icon]").forEach((e) => (e.outerHTML = PR.icon(e.dataset.icon)));
+const show = (q, t) => tl.set(q, { opacity: 1 }, t), hide = (q, t) => tl.set(q, { opacity: 0 }, t);
+
+// Phone feed: one post per swipe, drawn like a real video app
+const H = 1120, feed = document.querySelector("#feed");
+const post = (n, [icon, name, sky, hill, floor, fg, ui, w, x]) => {
+  const hills = Array.from({ length: 9 }, (_, i) => { const h = 90 + Math.floor(PR.hash(n + 1, i) * 6) * 45; return `<div class="hill" style="left:${i * 60}px;bottom:${H - 760}px;width:60px;height:${h}px;background:${hill}"></div>`; }).join("");
+  return `<div class="card" style="top:${n * H}px;background:${sky};color:${ui}">${hills}<div style="left:0;top:760px;width:540px;height:360px;background:${floor}"></div>
+    <div class="subj" style="left:${x}px;width:${w}px;bottom:${H - 800}px">${PR.icon(icon, fg)}</div><div class="top">for you</div>
+    <div class="side">${["heart", "comment", "share"].map((k) => PR.icon(k, ui)).join("")}</div><div class="who">@${name}</div>
+    <div class="cap" style="bottom:88px;width:330px;background:${ui}"></div><div class="cap" style="bottom:54px;width:210px;background:${ui}"></div>
+    <div class="prog" style="width:${120 + n * 50}px;background:${ui}"></div></div>`; };
+[["smile", "dailyvlog", "#e4e4e4", "#cdcdcd", "#b4b4b4", "#222", "#222", 300, 90],
+ ["bolt", "gymtok", "#222", "#343434", "#444", "#fff", "#fff", 250, 120],
+ ["cat", "catsofnet", "#d4d4d4", "#bdbdbd", "#f2f2f2", "#222", "#222", 340, 60],
+ ["eye", "spooky", "#3a3a3a", "#2a2a2a", "#181818", "#fff", "#fff", 360, 50],
+ ["play", "clips", "#f2f2f2", "#dadada", "#c4c4c4", "#222", "#222", 270, 110],
+ ["star", "yourvideo", "#d4ff00", "#c0e800", "#a9cc00", "#000", "#000", 370, 50],
+ ["smile", "slowintro", "#4a4a4a", "#3c3c3c", "#2a2a2a", "#8c8c8c", "#d0d0d0", 280, 100]]
+  .forEach((p, n) => feed.insertAdjacentHTML("beforeend", post(n, p)));
+feed.insertAdjacentHTML("beforeend", `<div class="card" style="top:${7 * H}px;background:#d4ff00"><div class="subj" id="big" style="left:75px;top:270px;width:390px">${PR.icon("heart", "#000")}</div><div id="cnt">0</div></div>`);
+const swipe = (n, t, d = 0.26) => tl.fromTo(feed, { y: -(n - 1) * H }, { y: -n * H, duration: d, ease: "power4.out", immediateRender: false }, t);
+PR.trail("#world", 40, -840, 1000, 800, 12);     // A to V
+PR.trail("#world", 1120, -1500, 840, 4800, 64);  // the column every sideways and diagonal whip crosses
+PR.trail("#world", -680, 2500, 2600, 1600, 50);  // C to E
+const cam = PR.camera(tl, "#world", [540, 960, 1.0]);
+gsap.set(["#a2", "#glow", "#vs", "#qm"], { opacity: 0 });
+
+// 1. Hook (beats 0-7)
+PR.scramble(tl, "#a1h", 0, b(1.5));
+tl.fromTo("#k1", { y: -150 }, { y: 0, duration: b(1.4), ease: "power4.out" }, 0);
+tl.fromTo("#k2", { y: 150 }, { y: 0, duration: b(1.4), ease: "power4.out" }, 0);
+PR.tag(tl, "#a1t", b(1), { rot: -9 });
+PR.words(tl, "#a1s", b(2), b(0.5));
+[3, 4, 5, 6].forEach((n, i) => swipe(i + 1, b(n)));
+cam.drift([540, 940, 1.05], 0, b(7.2));
+
+// 2. Versus (8-14)
+cam.move([540, -1840, 1], b(7.2), b(0.9));
+tl.fromTo("#vs", { opacity: 0, x: -160 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, b(7.5));
+PR.words(tl, "#v1", b(8), b(0.25));
+PR.bar(tl, "#b1", b(9)); PR.bar(tl, "#b2", b(10.5)); PR.bar(tl, "#b3", b(11.5));
+gsap.set("#b2", { rotation: -3 }); gsap.set("#b3", { rotation: 2 });
+cam.drift([540, -1855, 1.04], b(8.1), b(6));
+
+// 3. Question list (15-25)
+cam.move([2540, 960, 1], b(14.1), b(0.9));
+tl.fromTo("#qm", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, b(14.8));
+PR.words(tl, "#q1", b(15), b(0.4)); PR.words(tl, "#q2", b(15.8), b(0.4));
+tl.fromTo("#list", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, b(17));
+PR.stepList(tl, "#list", [b(17), b(18.5), b(19.5), b(20.5)], 150);
+// Viewers leaving, then coming back once the payoff lands
+const cols = document.querySelector("#cols");
+for (let i = 0; i < 12; i++) {
+  cols.insertAdjacentHTML("beforeend", `<div class="col" id="v${i}c" style="left:${i * 75}px"></div>`);
+  tl.fromTo(`#v${i}c`, { scaleY: 0 }, { scaleY: 1, duration: 0.25, ease: "power4.out" }, b(15.5) + i * 0.03);
+  [18.5, 19.5, 20.5].forEach((n, k) => tl.to(`#v${i}c`, { scaleY: Math.max(0.1, 1 - i * 0.032 * (k + 1)), duration: 0.18, ease: "power4.out" }, b(n)));
+  tl.to(`#v${i}c`, { scaleY: 1, backgroundColor: "#d4ff00", duration: 0.2, ease: "power4.out" }, b(22 + i * 0.22));
+}
+PR.tag(tl, "#qt", b(22), { rot: -7, from: [600, 400] });
+cam.drift([2540, 980, 1.05], b(15), b(10.1));
+
+// 4. Put it first (26-38)
+hide("#a1", b(14)); show("#a2", b(14));
+cam.move([540, 960, 1], b(25.1), b(0.9));
+tl.fromTo("#glow", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power4.out" }, b(26));
+tl.to("#glow", { opacity: 0.45, duration: 1.2, ease: "power1.inOut" }, b(27.5));
+swipe(5, b(26), 0.34); swipe(6, b(30), 0.3);
+PR.scatter(tl, "#burst", b(26));
+PR.words(tl, "#a2s", b(27), b(0.4));
+PR.grow(tl, "#a2h", b(28), b(0.16));
+PR.tag(tl, "#n1", b(31), { rot: -8, ticks: false });
+PR.tag(tl, "#n2", b(32), { rot: 6, from: [700, -200], ticks: false });
+PR.tag(tl, "#n3", b(33), { rot: -5, from: [-600, 500], ticks: true });
+tl.set(".strike", { scaleX: 0 }, 0);
+["#n1", "#n2", "#n3"].forEach((q, i) => {
+  tl.to(q + " .strike", { scaleX: 1, duration: 0.12, ease: "power4.out" }, b(34 + i * 0.5));
+  tl.to(q, { y: 1300, duration: 0.3, ease: "power2.in" }, b(35.4 + i * 0.12)); hide(q, b(36.3));
+});
+swipe(7, b(36), 0.3);
+PR.scatter(tl, "#burst2", b(36));
+tl.to("#glow", { opacity: 1, duration: 0.2, ease: "power4.out" }, b(36));
+tl.fromTo("#cnt", { textContent: 0 }, { textContent: 9999, snap: { textContent: 1 }, duration: b(1.9), ease: "power2.out" }, b(36.1));
+[36.5, 37, 37.5].forEach((n) => tl.fromTo("#big", { scale: 1.18 }, { scale: 1, duration: 0.2, ease: "power3.out", immediateRender: false }, b(n)));
+cam.drift([540, 925, 1.04], b(26.1), b(12));
+
+// 5. Every beat (39-50)
+cam.move([2540, 3360, 1], b(38.1), b(0.9));
+PR.words(tl, "#c1", b(39), b(0.35));
+PR.grow(tl, "#c2", b(40.5), b(0.13));
+const tiles = document.querySelector("#tiles"), strip = document.querySelector("#strip");
+[["smile", "#ececec", "#222"], ["bolt", "#d4ff00", "#000"], ["eye", "#222", "#fff"], ["cat", "#d4ff00", "#000"], ["heart", "#ececec", "#222"], ["play", "#222", "#d4ff00"], ["star", "#d4ff00", "#000"]]
+  .forEach(([i, bg, fg], n) => {
+    tiles.insertAdjacentHTML("beforeend", `<div class="tile" id="t${n}" style="background:${bg}">${PR.icon(i, fg)}</div>`);
+    if (n) { const d = [[960,0],[0,940],[-960,0],[0,-940]][n % 4];
+      tl.fromTo("#t" + n, { x: d[0], y: d[1] }, { x: 0, y: 0, duration: 0.2, ease: "power4.out" }, b(42 + n)); }
+    tl.fromTo(`#t${n} svg`, { scale: 0.7 }, { scale: 1, duration: 0.3, ease: "power4.out" }, b(42 + n));
+    strip.insertAdjacentHTML("afterbegin", `<div class="cell" id="s${n}" style="left:${n * 130}px"></div>`);
+    tl.to("#s" + n, { backgroundColor: "#222", duration: 0.05, ease: "none" }, b(42 + n));
+    if (n) tl.to("#head", { x: n * 130, duration: 0.12, ease: "power4.out" }, b(42 + n));
+  });
+cam.drift([2540, 3340, 1.05], b(39), b(11.1));
+
+// 6. End card (51-end)
+cam.move([-1360, 3320, 1.12], b(50.1), b(0.9));
+PR.words(tl, "#e1", b(51), b(0.5));
+PR.scramble(tl, "#e2", b(51.2), b(1.8));
+tl.fromTo("#k3", { y: -260 }, { y: 0, duration: b(2), ease: "power4.out" }, b(51));
+tl.fromTo("#k4", { y: 260 }, { y: 0, duration: b(2), ease: "power4.out" }, b(51));
+PR.tag(tl, "#et", b(54), { rot: 8, from: [700, 300] });
+// A wall of posts fills up, then every one of them gets a like
+const wall = document.querySelector("#wall"), pics = ["smile", "bolt", "cat", "eye", "play", "star", "triangle"];
+for (let i = 0; i < 15; i++) {
+  const dark = i % 2, at = `left:${(i % 5) * 184}px;top:${Math.floor(i / 5) * 184}px;`;
+  wall.insertAdjacentHTML("beforeend", `<div class="thumb" id="w${i}" style="${at}background:${dark ? "#222" : "#e4e4e4"}">${PR.icon(pics[i % 7], dark ? "#fff" : "#222")}</div><div class="thumb" id="h${i}" style="${at}background:#d4ff00">${PR.icon("heart", "#000")}</div>`);
+  tl.fromTo("#w" + i, { scale: 0 }, { scale: 1, duration: 0.2, ease: "power4.out" }, b(53 + i * 0.35));
+  tl.fromTo("#h" + i, { scale: 0 }, { scale: 1, duration: 0.16, ease: "power4.out" }, b(59 + (i % 5 + Math.floor(i / 5)) * 0.25));
+}
+cam.drift([-1360, 3340, 0.98], b(51), 30 - b(51));
+
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Why do good ideas die</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: Limepixel; src: url(assets/fonts/Limepixel.ttf); }
+:root { --coral: #ff5247; --black: #0a0406; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--black); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--black); font-family: Limepixel, monospace; color: #fff; letter-spacing: -0.035em; line-height: 1; }
+#film, .scene, .fullc, .abs { position: absolute; }
+#film, .scene, .fullc { left: 0; top: 0; width: 1080px; height: 1920px; }
+#pinB, #pinF, #glow { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+#glow i { position: absolute; left: -520px; top: -520px; width: 1040px; height: 1040px; background: radial-gradient(closest-side, rgba(255,196,160,.85), rgba(255,110,80,.28) 35%, rgba(255,80,60,0)); mix-blend-mode: screen; }
+.vig { background: radial-gradient(ellipse at 50% 45%, rgba(10,4,6,0) 45%, rgba(10,4,6,.62)); }
+.dark { background: radial-gradient(ellipse 900px 1100px at 50% 52%, #3a0710, var(--black) 72%); }
+/* a word centred on the pin; its corner dots size themselves to it */
+.word { position: absolute; left: 0; top: 0; white-space: nowrap; translate: -50% -50%; padding: 0 34px 10px; }
+.word b { font-weight: 400; display: block; }
+.d { position: absolute; width: 18px; height: 18px; background: #fff; }
+.d.tl { left: 0; top: 0; } .d.tr { right: 0; top: 0; } .d.bl { left: 0; bottom: 0; } .d.br { right: 0; bottom: 0; }
+.c { left: 0; width: 1080px; text-align: center; white-space: nowrap; }
+.sq { position: absolute; background: #fff; }
+.br1, .br2 { position: absolute; width: 96px; height: 96px; }
+.br1 { border-left: 14px solid #fff; border-bottom: 14px solid #fff; } .br2 { border-right: 14px solid #fff; border-top: 14px solid #fff; }
+.stop { display: inline-block; width: .16em; height: .16em; background: var(--coral); margin-left: .08em; }
+.band { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; }
+.ink { color: #0a0406; }
+.sp { display: inline-block; }
+.note { position: absolute; left: 230px; font-size: 92px; white-space: nowrap; }
+.note i { position: absolute; left: 0; right: 0; top: 50%; height: 10px; background: var(--coral); transform-origin: 0 50%; }
+.ring { position: absolute; left: 370px; top: 740px; width: 340px; height: 340px; border: 10px solid var(--coral); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920" data-motion-blur="on">
+  <div id="film" class="clip" data-start="0" data-duration="30" data-track-index="0" data-layout-allow-overflow>
+    <!-- the studio: set canvas < big type < subject canvas < small type -->
+    <div class="scene" id="studio" data-layout-allow-overflow>
+      <canvas class="fullc" id="back" width="1080" height="1920"></canvas>
+      <div class="fullc vig"></div>
+      <div id="pinB" data-layout-allow-occlusion data-layout-allow-overlap></div>
+      <canvas class="fullc" id="front" width="1080" height="1920"></canvas>
+      <div id="glow"><i></i></div>
+      <div id="pinF" data-layout-allow-overlap>
+        <div id="f5"><div class="abs" id="s5" style="left:80px;top:405px;font-size:112px;line-height:.86;white-space:nowrap"><span class="sp">it</span><br><span class="sp">badly<i class="stop"></i></span></div>
+          <div class="br1" id="k1" style="left:-450px;top:150px"></div><div class="br2" id="k2" style="left:354px;top:-250px"></div></div>
+        <div id="f8"><div class="abs" id="s8" style="left:-400px;top:-330px;font-size:150px">it</div>
+          <div class="br1" id="k3" style="left:-470px;top:170px"></div><div class="br2" id="k4" style="left:374px;top:-250px"></div></div>
+      </div>
+    </div>
+    <!-- black: the question finishes -->
+    <div class="scene dark" id="B2"><div class="abs c" id="l2a" style="top:250px;font-size:190px">in your</div><div class="abs c" id="l2b" style="top:430px;font-size:190px">notes app?</div><div id="notes"></div></div>
+    <!-- nodes -->
+    <div class="scene dark" id="B3"><svg class="fullc" id="lines" viewBox="0 0 1080 1920"></svg><div id="nodes"></div>
+      <div class="abs" id="w3" style="left:540px;top:380px"></div><div class="abs c" id="picked" style="top:1190px;font-size:110px">the lamp one</div></div>
+    <!-- grid -->
+    <div class="scene dark" id="B6"><div class="abs c" id="g1" style="top:330px;font-size:150px">then again</div><div class="abs c" id="g2" style="top:330px;font-size:150px">and again</div><div class="abs c" id="g3" style="top:330px;font-size:150px">and again</div><div id="grid"></div></div>
+    <!-- white flashes -->
+    <div class="scene" id="F4"><div class="band" id="f4a" style="opacity:.45"></div><div class="band" id="f4b"></div>
+      <div class="abs c ink" id="m1" style="top:250px;font-size:440px">Make</div><div class="abs c ink" id="m2" style="top:630px;font-size:440px">it</div>
+      <svg class="abs" id="m3" style="left:390px;top:1080px;width:300px;height:300px" viewBox="0 0 7 7" fill="#ff5247" shape-rendering="crispEdges" data-layout-allow-overflow data-layout-allow-overlap><path d="M0 0h2v1h2v1h2v1h1v1h-1v1h-2v1h-2v1h-2z"/></svg></div>
+    <div class="scene" id="F7"><div class="band" id="f7a" style="opacity:.45"></div><div class="band" id="f7b"></div>
+      <div class="abs c ink f7w" style="top:330px;font-size:380px">then</div><div class="abs c ink f7w" style="top:670px;font-size:380px">one</div><div class="abs c ink f7w" style="top:1010px;font-size:380px">day</div></div>
+    <div id="carry"></div>
+  </div>
+<!--SFX--><!--/SFX-->
+</div>
+<script>
+  const b = (n) => n * 0.48784; // 123 BPM, so every cue below is a beat number
+  const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)];
+  const hash = (a, c = 0) => { const v = Math.sin(a * 127.1 + c * 311.7) * 43758.5453; return v - Math.floor(v); };
+  const make = (p, cls, css, html = "") => { const e = document.createElement("div"); e.className = cls; e.style.cssText = css; e.innerHTML = html; $(p).append(e); return e; };
+
+  /* ---- studio keyframes: cam is [px,py,pz, look x,y,z]; pin is the world point the type hangs on ---- */
+  window.STUDIO = {
+    shots: [
+      { from: 0, to: b(8.3), pin: [0, 4.15, -0.7], cam: [[0, [0.2, 3.1, 9.6, 0, 3, 0]], [b(5), [0, 2.8, 11.2, 0, 2.75, 0], "power2.out"], [b(8.3), [0, 2.9, 10.6, 0, 2.85, 0]]] },
+      { from: b(33), to: b(41.3), pin: [0, 3.75, -0.7], panel: false, cam: [[b(33), [-3.5, 2.55, 9.5, 0, 2.75, 0]], [b(36.9), [-3.2, 2.65, 10.6, 0, 2.75, 0], "power2.out"], [b(37.2), [-2.7, 2.9, 9.9, 0, 2.8, 0], "expo.out"], [b(38.4), [-2.6, 2.9, 10, 0, 2.8, 0]], [b(38.7), [-3.6, 2.4, 10.4, 0, 2.75, 0], "expo.out"], [b(41.3), [-3.3, 2.5, 10.8, 0, 2.75, 0]]] },
+      { from: b(53), to: 31, pin: [0, 4.2, -0.7], cam: [[b(53), [1.6, 2.4, 9, 0, 2.9, 0]], [b(54.9), [1.2, 2.5, 10, 0, 2.8, 0], "power2.out"], [b(55.3), [0.6, 2.7, 11.6, 0, 2.75, 0], "expo.out"], [b(56.9), [0.5, 2.7, 11.4, 0, 2.75, 0]], [b(57.3), [-0.5, 2.8, 10.7, 0, 2.8, 0], "expo.out"], [b(58.9), [-0.6, 2.8, 10.6, 0, 2.8, 0]], [b(59.4), [0, 2.9, 11.6, 0, 2.75, 0], "expo.out"], [b(61.5), [0, 2.9, 11.3, 0, 2.75, 0], "none"]] },
+    ],
+    // 0 = head up, 1 = head hung
+    droop: [[0, 0.02], [b(2), 0.02], [b(2.3), 0.1], [b(3), 0], [b(4), 0.06], [b(5), 0.05], [b(5.7), 1.05, "power3.in"], [b(6.1), 0.94], [b(6.5), 1], [b(33), 0.75], [b(34.5), 0.3, "back.out(2)"], [b(37), 0.34], [b(38), 0.12], [b(41), 0.4], [b(53), 0.55], [b(54), 0.6], [b(54.9), -0.06, "back.out(1.8)"], [b(57), 0], [b(57.25), 0.16], [b(57.8), 0, "back.out(2)"], [b(59), 0], [b(59.25), 0.16], [b(59.8), 0, "back.out(2)"], [b(61.5), 0]],
+    light: [[0, 0], [b(35), 0], [b(35.05), 0.7], [b(35.2), 0.05], [b(35.5), 0.05], [b(35.55), 0.45], [b(35.7), 0], [b(37), 0], [b(37.05), 0.5], [b(37.3), 0], [b(55), 0], [b(55.08), 1.25], [b(55.5), 1], [b(61.5), 1]],
+  };
+
+  const tl = gsap.timeline({ paused: true });
+  const show = (q, a, z) => { tl.set(q, { opacity: 0 }, 0).set(q, { opacity: 1 }, a); if (z) tl.set(q, { opacity: 0 }, z); };
+  /** One word at a time on the pin, swapped in place. Corner dots come with each word. */
+  const swap = (pin, size, list, out) => list.map(([w, at], i) => {
+    const e = make(pin, "word", `font-size:${size}px`, `<b data-layout-allow-occlusion data-layout-allow-overlap>${w}</b>` + ["tl", "tr", "bl", "br"].map((k) => `<i class="d ${k}"></i>`).join(""));
+    tl.set(e, { opacity: i || at ? 0 : 1 }, 0).set(e, { opacity: 1 }, at).set(e, { opacity: 0 }, list[i + 1] ? list[i + 1][1] : out);
+    if (at) tl.fromTo(e.querySelector("b"), { y: 34, scale: 0.94 }, { y: 0, scale: 1, duration: 0.2, ease: "power4.out" }, at);
+    return e;
+  });
+  /** Dots or brackets fly in from outside; each leaves two ghost echoes that catch up. */
+  const flyIn = (els, at, from) => els.forEach((el, i) => [0, 1, 2].forEach((g) => {
+    const e = g ? el.cloneNode() : el;
+    if (g) { e.removeAttribute("id"); el.parentNode.append(e); }
+    tl.fromTo(e, { x: from[i][0], y: from[i][1], opacity: g ? 0.4 / g : 1 }, { x: 0, y: 0, duration: 0.42, ease: "expo.out" }, at + g * 0.05);
+    if (g) tl.to(e, { opacity: 0, duration: 0.12, ease: "none" }, at + 0.4);
+  }));
+  /** White band opens from the middle with a see-through leading edge. */
+  const wipe = (id, at, out) => {
+    show("#" + id, at, out);
+    const n = id.toLowerCase();
+    tl.fromTo(`#${n}a`, { scaleY: 0 }, { scaleY: 1, duration: b(0.7), ease: "power3.in" }, at);
+    tl.fromTo(`#${n}b`, { scaleY: 0 }, { scaleY: 1, duration: b(0.7), ease: "power3.in" }, at + 0.07);
+  };
+  /** Words fade up one by one while the line slides left to stay centred. */
+  const line = (q, at, step, slide) => {
+    const el = $(q); el.innerHTML = el.textContent.split(" ").map((w) => `<span class="sp">${w}</span>`).join(" ");
+    const s = el.querySelectorAll(".sp");
+    tl.fromTo(s, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.24, ease: "power4.out", stagger: step }, at);
+    tl.fromTo(el, { x: slide }, { x: 0, duration: step * s.length, ease: "power2.out" }, at);
+  };
+
+  /* 1 ---- studio: Why / do / good / ideas / die */
+  const w1 = swap("#pinB", 380, [["Why", 0], ["do", b(2)], ["good", b(3)], ["ideas", b(4)], ["die", b(5)]], b(8.3));
+  tl.fromTo("#studio", { scale: 1.5, y: 470 }, { scale: 1, y: 0, duration: 0.55, ease: "expo.out" }, 0);
+  flyIn([...w1[0].querySelectorAll(".d")], 0.05, [[-260, -260], [260, -260], [-260, 260], [260, 260]]);
+  // the white square grows out of the word, drops, and carries the whip into the black scene
+  const sq = make("#carry", "sq", "left:0;top:0;width:100px;height:100px");
+  tl.set(sq, { opacity: 0, x: 700, y: 560, scale: 0.2 }, 0).set(sq, { opacity: 1 }, b(6.6))
+    .to(sq, { scale: 1.9, duration: b(0.55), ease: "power3.in" }, b(6.6))
+    .to(sq, { x: 820, y: 960, scale: 1.2, duration: b(0.5), ease: "power2.inOut" }, b(7.2))
+    .to(sq, { x: 60, y: 960, scale: 0.9, duration: b(0.5), ease: "power3.inOut" }, b(7.7))
+    .to(sq, { x: 100, y: 1001, scale: 0.64, duration: b(0.8), ease: "expo.out" }, b(9.6));
+  tl.to("#studio", { x: -1080, duration: b(0.6), ease: "power3.inOut" }, b(7.6));
+
+  /* 2 ---- black */
+  show("#B2", b(7.5), b(15.2));
+  tl.fromTo("#B2", { x: 1080 }, { x: 0, duration: b(0.6), ease: "power3.inOut" }, b(7.6));
+  line("#l2a", b(8.3), b(0.5), 200); line("#l2b", b(9.3), b(0.5), 200);
+  // five ideas; all but the third get struck out. The square is the third one's checkbox, and it travels on.
+  ["morning vlog", "cook like mum", "the lamp one", "tiny room tour", "day in my life"].forEach((w, i) => {
+    const y = 745 + i * 130, n = make("#notes", "note", `top:${y}px`, w + (i === 2 ? "" : "<i></i>")), at = b(10 + i * 0.25);
+    tl.fromTo(n, { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.24, ease: "power4.out" }, at);
+    if (i === 2) return;
+    const q = make("#notes", "sq", `left:118px;top:${y + 14}px;width:64px;height:64px`), die = b(12.8 + (i > 2 ? i - 1 : i) * 0.4);
+    tl.fromTo(q, { scale: 0 }, { scale: 1, duration: 0.2, ease: "back.out(2)" }, at);
+    tl.fromTo(n.querySelector("i"), { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: "power3.out" }, die).to([n, q], { opacity: 0.32, duration: 0.2, ease: "none" }, die + 0.12);
+  });
+
+  /* 3 ---- nodes: pick / just / one */
+  show("#B3", b(14.6), b(27.2));
+  tl.to("#B2", { x: -1080, duration: b(0.6), ease: "power3.inOut" }, b(14.6)).fromTo("#B3", { x: 1080 }, { x: 0, duration: b(0.6), ease: "power3.inOut" }, b(14.6));
+  tl.to(sq, { x: 490, y: 860, scale: 0.95, duration: b(0.7), ease: "expo.out" }, b(14.9));
+  swap("#w3", 230, [["Pick", b(15.5)], ["just", b(17)], ["one", b(18.5)]], b(27.2));
+  const N = 13, cx = 540, cy = 910;
+  for (let i = 0; i < N; i++) {
+    const a = (i / N) * Math.PI * 2 + hash(i, 3) * 0.25, r = 300 + hash(i, 7) * 110, s = 34 + Math.floor(hash(i, 5) * 4) * 12;
+    const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 0.95, n = make("#nodes", "sq", `left:${x - s / 2}px;top:${y - s / 2}px;width:${s}px;height:${s}px`);
+    tl.fromTo(n, { x: Math.cos(a) > 0 ? 1100 : -1100, y: (hash(i, 9) - 0.5) * 500 }, { x: 0, y: 0, duration: 0.5, ease: "expo.out" }, b(15.4 + i * 0.13));
+    const L = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    Object.entries({ x1: cx, y1: cy, x2: x, y2: y, stroke: "#fff", "stroke-width": 4, pathLength: 1, "stroke-dasharray": 1 }).forEach(([k, v]) => L.setAttribute(k, v));
+    $("#lines").append(L);
+    tl.fromTo(L, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, b(18.5 + i * 0.09));
+    // the ones you did not pick go dark and drift back
+    tl.to(L, { strokeDashoffset: 1, duration: 0.35, ease: "power3.in" }, b(22 + i * 0.07)).to(n, { opacity: 0, scale: 0.4, duration: 0.3, ease: "power2.in" }, b(22.3 + i * 0.07));
+  }
+  tl.fromTo("#nodes, #lines", { rotation: 0, transformOrigin: "540px 910px" }, { rotation: 50, duration: b(9), ease: "none" }, b(15.4));
+  tl.to(sq, { backgroundColor: "#ff5247", duration: 0.05, ease: "none" }, b(22)).to(sq, { scale: 3.4, duration: 0.45, ease: "back.out(2)" }, b(22));
+  // it beats like a heart until the wipe
+  [22, 24, 25].forEach((k) => {
+    const r = make("#B3", "ring", "");
+    tl.set(r, { opacity: 0 }, 0).fromTo(r, { scale: 1, opacity: 0.9 }, { scale: 5.5, opacity: 0, duration: b(1.8), ease: "power2.out", immediateRender: false }, b(k));
+    if (k > 22) tl.to(sq, { scale: 3.75, duration: 0.07, ease: "none" }, b(k)).to(sq, { scale: 3.4, duration: 0.3, ease: "power2.out" }, b(k) + 0.07);
+  });
+  tl.fromTo("#picked", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.24, ease: "power4.out" }, b(23));
+  tl.to(sq, { scale: 0, duration: 0.2, ease: "power3.in" }, b(26.3));
+
+  /* 4 ---- white flash: Make it */
+  wipe("F4", b(26), b(33));
+  ["#m1", "#m2", "#m3"].forEach((q, i) => tl.fromTo(q, { opacity: 0, y: 70, scale: 1.15 }, { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "power4.out" }, b(27 + i)));
+  tl.set("#f4b", { backgroundColor: "#0a0406" }, b(30)).set("#F4 .ink", { color: "#fff" }, b(30));
+  tl.to("#m3", { x: 50, duration: b(0.25), ease: "power2.out", yoyo: true, repeat: 1 }, b(30))
+    .to("#m3", { x: -70, duration: b(0.4), ease: "power2.inOut" }, b(31)).to("#m3", { x: 60, y: -270, scale: 15, transformOrigin: "28% 50%", duration: b(1.4), ease: "power4.in" }, b(31.5));
+
+  /* 5 ---- hard cut back: Film it badly. */
+  swap("#pinB", 330, [["Film", b(33)]], b(41.3)).forEach((e) => e.querySelectorAll(".d").forEach((d) => d.remove()));
+  tl.set("#studio", { x: 0 }, b(33)).fromTo("#studio", { scale: 1.45 }, { scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, b(33));
+  show("#f5", b(33), b(41.3));
+  tl.fromTo("#s5 .sp", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.22, ease: "power4.out", stagger: b(1) }, b(34));
+  flyIn([$("#k1"), $("#k2")], b(33.6), [[-300, 260], [300, -260]]);
+  // "badly": the operator knocks the camera
+  tl.to("#studio", { rotation: -5, scale: 1.12, duration: 0.16, ease: "back.out(3)" }, b(37)).to("#studio", { rotation: 4, duration: 0.16, ease: "back.out(3)" }, b(38.5)).to("#studio", { rotation: 0, scale: 1, duration: 0.2, ease: "power3.out" }, b(39.8));
+  tl.to("#studio", { y: -1920, duration: b(0.6), ease: "power3.inOut" }, b(40.7));
+
+  /* 6 ---- thirty squares */
+  show("#B6", b(40.6), b(50.3));
+  tl.fromTo("#B6", { y: 1920 }, { y: 0, duration: b(0.6), ease: "power3.inOut" }, b(40.7));
+  ["#g1", "#g2", "#g3"].forEach((g, i) => { show(g, b([41, 44, 47][i]), i < 2 ? b([44, 47][i]) : 0); tl.fromTo(g, { y: 40 }, { y: 0, duration: 0.2, ease: "power4.out" }, b([41.2, 44, 47][i])); });
+  for (let i = 0; i < 30; i++) {
+    const x = 177 + (i % 5) * 150, y = 560 + Math.floor(i / 5) * 150;
+    make("#grid", "sq", `left:${x}px;top:${y}px;width:126px;height:126px;opacity:.13`);
+    const f = make("#grid", "sq", `left:${x}px;top:${y}px;width:126px;height:126px;background:${i === 29 ? "#ff5247" : "#fff"}`);
+    tl.fromTo(f, { scale: 0 }, { scale: 1, duration: 0.18, ease: "back.out(1.8)" }, b(41.6 + (i < 29 ? i * 0.25 : 7.6)));
+  }
+
+  /* 7 ---- white flash: then one day */
+  wipe("F7", b(49.5), b(53));
+  $$(".f7w").forEach((e, i) => tl.fromTo(e, { opacity: 0, y: 70, scale: 1.15 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: "power4.out" }, b(50.3 + i * 0.8)));
+
+  /* 8 ---- the lamp comes on: it clicks. */
+  tl.set("#studio", { y: 0 }, b(53)).fromTo("#studio", { scale: 1.45 }, { scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, b(53));
+  swap("#pinB", 310, [["clicks", b(55)]], 30).forEach((e) => e.querySelectorAll(".d").forEach((d) => d.remove()));
+  show("#f8", b(53.9));
+  tl.fromTo("#s8", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.22, ease: "power4.out" }, b(54));
+  flyIn([$("#k3"), $("#k4")], b(55), [[-300, 260], [300, -260]]);
+  tl.set("#studio", { x: 0 }, 30);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+</script>
+<script type="module" src="assets/studio.js"></script>
+</body>
+</html>

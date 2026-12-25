@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Morph-world reel</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body, #root { width: 1080px; height: 1920px; overflow: hidden; background: #03081c; }
+  #root { position: relative; font-family: Inter, sans-serif; color: #fff; }
+  #film, .scene, .cam, .bg, .fx { position: absolute; inset: 0; }
+  .scene { overflow: hidden; opacity: 0; }
+  .fx { width: 1080px; height: 1920px; overflow: visible; }
+  .w { display: inline-block; }
+  .line { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; }
+  .small { font-weight: 300; font-size: 92px; line-height: 1.1; letter-spacing: -.03em; }
+  .hero { font-weight: 900; line-height: 1; letter-spacing: -.06em; }
+  em { font-family: "Playfair Display", serif; font-style: italic; font-weight: 500; letter-spacing: -.02em; }
+
+  /* navy studio (opening and ending) */
+  .navy .bg { background: radial-gradient(900px 780px at 50% 42%, #1b43a8 0%, #0c2264 45%, #050d30 100%); }
+  .floor { position: absolute; left: -200px; top: 1560px; width: 1480px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, #2b5fd8 0%, #0d2468 55%, transparent 100%); opacity: .75; }
+  .panel { position: absolute; left: 130px; top: 190px; width: 820px; height: 1330px; border-radius: 110px 110px 0 0;
+    background: radial-gradient(520px 460px at 88% 10%, #ff9bd0 0%, #a487ff 34%, transparent 72%), linear-gradient(#2f7bff, #1546d8 55%, #0a2a90);
+    -webkit-mask-image: linear-gradient(#000 45%, transparent 96%); mask-image: linear-gradient(#000 45%, transparent 96%); }
+  .island { position: absolute; left: 440px; top: 226px; width: 200px; height: 46px; border-radius: 40px; background: #fff; }
+  .figure { position: absolute; left: 110px; top: 676px; width: 860px; height: 1229px; }
+  .tag { position: absolute; display: flex; align-items: center; gap: 16px; height: 92px; padding: 0 34px; border: 3px solid #fff; border-radius: 60px; font-size: 38px; font-weight: 700; white-space: nowrap; background: #0b2370; box-shadow: 0 0 44px #4d8dff99; }
+  .chip { position: absolute; width: 214px; height: 214px; border-radius: 50px; background: linear-gradient(145deg, #1b2b63, #070d28); border: 2px solid #7fa9ff; box-shadow: 0 0 60px #4d8dff88; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 34px; font-weight: 700; line-height: 1.05; }
+  .chip b { font-size: 104px; font-weight: 900; letter-spacing: -.05em; line-height: .95; }
+
+  /* black and red */
+  #s2 .bg { background: radial-gradient(760px 760px at 50% 43%, #1c1a22, #060508 72%); }
+  #s2 .heat { position: absolute; inset: 0; background: radial-gradient(820px 820px at 50% 46%, #a3121b 0%, #3a060b 48%, transparent 76%); opacity: 0; }
+  .tile { position: absolute; left: 200px; top: 400px; width: 680px; height: 680px; border-radius: 140px; background: linear-gradient(150deg, #ffffff26, #0b0a10d9 32%, #0b0a10d9 70%, #ffffff1a); border: 3px solid #ffffff66; box-shadow: 0 60px 120px #000a, inset 0 0 70px #ffffff14; }
+
+  /* green */
+  #s3 .bg { background: radial-gradient(760px 380px at 12% 0%, #17240a, transparent 75%), radial-gradient(620px 420px at 92% 6%, #1d2c0c, transparent 75%), linear-gradient(#3d5312 0%, #6f8d1e 42%, #b7d53a 100%); }
+  .boke { position: absolute; border-radius: 50%; filter: blur(34px); background: #0f1a06; }
+  #ball { position: absolute; left: 190px; top: 650px; width: 700px; height: 700px; }
+  .ring { position: absolute; left: 160px; top: 620px; width: 760px; height: 760px; border-radius: 50%; border: 10px solid #f0ffc4; box-shadow: 0 0 60px #e8ff9a, inset 0 0 60px #e8ff9a88; }
+  #s3 .small em, #px + .line em { color: #efff5e; }
+  #s3 em { color: #efff5e; font-size: 122px; text-shadow: 0 0 40px #e6ff4a99; }
+  #px { position: absolute; left: 90px; top: 220px; }
+  .px { position: absolute; background: #e4ff3f; }
+  .card { position: absolute; width: 360px; height: 156px; border-radius: 36px; padding: 24px 28px; background: linear-gradient(140deg, #f4ffc9f2, #c9e368f2); border: 3px solid #fbffe6; box-shadow: 0 22px 44px #1c2a0780; color: #1c2a07; font-size: 36px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+  .card u { display: block; width: max-content; text-decoration: none; font-size: 34px; line-height: 46px; padding: 0 18px; border-radius: 30px; color: #fff; margin-bottom: 10px; }
+  .High { background: #c5281c; } .Medium { background: #8a5a00; } .Low { background: #2f6b1c; }
+  .grain { position: absolute; inset: 0; opacity: 0; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2' seed='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* amber */
+  #s4 .bg { background: radial-gradient(900px 900px at 50% 54%, #ffb14d 0%, #ee6a1f 42%, #8f2708 100%); }
+  #clock { position: absolute; left: 130px; top: 650px; width: 820px; height: 820px; overflow: visible; filter: drop-shadow(0 50px 60px #5a160299); }
+  #sync { left: 330px; top: 990px; width: 420px; background: #fff4e2; border-color: #fff; color: #431303; box-shadow: 0 30px 60px #43130380; }
+  #sync u { background: #b3380d; }
+  #strike { position: absolute; left: 24px; top: 104px; width: 250px; height: 8px; border-radius: 8px; background: #b3380d; }
+  #s4 em { color: #fff1a8; font-size: 122px; }
+  #badge { position: absolute; left: 90px; top: 680px; width: 230px; height: 230px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920" data-motion-blur="on">
+  <div id="film" class="clip" data-start="0" data-duration="30" data-track-index="0">
+
+    <!-- Figure. To use your own cut-out, replace the inside of #f1 and #f5 with <image href="assets/busy.png" width="700" height="1000"/> and assets/free.png, and drop the FIGURE LIFE lines in the script -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6ff"/><stop offset=".5" stop-color="#b9c4ec"/><stop offset="1" stop-color="#5a6bb0"/></linearGradient>
+        <linearGradient id="arm" gradientUnits="userSpaceOnUse" x1="180" y1="300" x2="520" y2="620"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c3cdf2"/><stop offset="1" stop-color="#6b7cc0"/></linearGradient>
+        <linearGradient id="jean" gradientUnits="userSpaceOnUse" x1="150" y1="560" x2="560" y2="950"><stop offset="0" stop-color="#33458f"/><stop offset="1" stop-color="#0c1540"/></linearGradient>
+        <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0b48c"/><stop offset="1" stop-color="#a8603f"/></linearGradient>
+        <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2a33"/><stop offset="1" stop-color="#120b18"/></linearGradient>
+        <linearGradient id="side" x1="0" x2="1"><stop offset=".45" stop-color="#1a2768" stop-opacity="0"/><stop offset="1" stop-color="#1a2768" stop-opacity=".6"/></linearGradient>
+        <radialGradient id="lit"><stop offset="0" stop-color="#8fc0ff" stop-opacity=".95"/><stop offset="1" stop-color="#4d8dff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <symbol id="p-body" viewBox="0 0 700 1000">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M270 650 L215 975 M430 650 L485 975 M242 850 H458" stroke="#0a1238" stroke-width="20"/>
+          <path d="M264 660 L210 972" stroke="#6f93ff" stroke-width="4" opacity=".7"/>
+          <ellipse cx="350" cy="640" rx="165" ry="38" fill="#16225c"/>
+          <path d="M300 590 L195 690 L225 890" stroke="url(#jean)" stroke-width="112"/>
+          <path d="M400 590 L505 690 L475 890" stroke="url(#jean)" stroke-width="112"/>
+          <path d="M146 672 Q150 720 164 800 L174 884" stroke="#8fb0ff" stroke-width="6" opacity=".7"/>
+          <path d="M555 676 Q552 730 540 800 L528 886" stroke="#ff9bd0" stroke-width="6" opacity=".75"/>
+          <path d="M206 716 Q236 728 252 706 M494 716 Q464 728 448 706 M196 850 Q226 862 262 846 M504 850 Q474 862 438 846" stroke="#0a1238" stroke-width="7" opacity=".6"/>
+          <path d="M218 938 L168 956 M482 938 L532 956" stroke="#f3f5ff" stroke-width="58"/>
+          <path d="M144 980 H236 M556 980 H464" stroke="#7d8fd6" stroke-width="10"/>
+        </g>
+        <path d="M218 268 Q350 196 482 268 Q516 420 486 628 Q350 668 214 628 Q184 420 218 268Z" fill="url(#hood)"/>
+        <path d="M218 268 Q350 196 482 268 Q516 420 486 628 Q350 668 214 628 Q184 420 218 268Z" fill="url(#side)"/>
+        <path d="M268 500 H432 L462 606 Q350 632 238 606Z" fill="#8c9ad6" opacity=".45"/>
+        <path d="M236 400 Q262 430 252 480 M462 400 Q440 430 448 486 M300 430 Q350 446 400 430 M222 618 Q350 654 478 618" fill="none" stroke="#5a6bb0" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+        <path d="M308 180 H392 V262 Q350 296 308 262Z" fill="#8f4c31"/>
+        <path d="M262 248 Q350 330 438 248 Q446 214 412 208 Q396 268 350 270 Q304 268 288 208 Q254 214 262 248Z" fill="#dfe5fb"/>
+        <path d="M262 254 Q350 340 438 254" fill="none" stroke="#5a6bb0" stroke-width="8" opacity=".5"/>
+        <path d="M326 296 V372 M374 296 V360" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="p-head" viewBox="0 0 700 1000">
+        <ellipse cx="277" cy="140" rx="15" ry="24" fill="#c07a55"/><ellipse cx="423" cy="140" rx="15" ry="24" fill="#a8603f"/>
+        <path d="M278 100 Q278 40 350 40 Q422 40 422 100 V150 Q418 226 350 232 Q282 226 278 150Z" fill="url(#skin)"/>
+        <path d="M384 92 Q400 150 372 226 Q418 214 422 150 V96Z" fill="#6e3222" opacity=".28"/>
+        <path d="M350 160 Q341 180 352 182" fill="none" stroke="#7d3f28" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+        <path d="M268 122 Q250 26 340 14 Q436 2 436 122 Q424 112 420 86 Q372 92 330 70 Q300 82 282 86 Q280 112 268 122Z" fill="url(#hair)"/>
+        <path d="M284 60 Q306 30 344 26 M300 70 Q318 48 352 42" fill="none" stroke="#8a7bb8" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+        <path d="M396 24 Q434 46 433 108" fill="none" stroke="#ff9bd0" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+        <g fill="#ffffff22" stroke="#17102a" stroke-width="7" stroke-linecap="round"><rect x="292" y="122" width="50" height="40" rx="17"/><rect x="358" y="122" width="50" height="40" rx="17"/><path d="M342 138 H358" fill="none"/></g>
+      </symbol>
+      <symbol id="arms-phone" viewBox="0 0 700 1000">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M238 316 L182 486 L300 566 M462 316 L518 486 L400 566" stroke="#2c3a80" stroke-width="100" opacity=".4"/>
+          <path d="M236 312 L180 480 L298 560" stroke="url(#arm)" stroke-width="88"/>
+          <path d="M464 312 L520 480 L402 560" stroke="url(#arm)" stroke-width="88"/>
+          <path d="M197 300 L140 470" stroke="#fff" stroke-width="6"/><path d="M503 300 L560 470 Q562 492 548 508" stroke="#ff9bd0" stroke-width="7"/>
+          <path d="M196 440 Q214 462 206 490 M504 440 Q486 462 494 490 M262 514 L240 548 M438 514 L460 548" stroke="#5a6bb0" stroke-width="7" opacity=".6"/>
+        </g>
+        <circle cx="306" cy="566" r="36" fill="url(#skin)"/><circle cx="394" cy="566" r="36" fill="url(#skin)"/>
+        <rect x="306" y="486" width="88" height="140" rx="18" fill="#0b1030" stroke="#9fc0ff" stroke-width="5"/>
+        <circle cx="350" cy="522" r="13" fill="#5f8cff"/>
+      </symbol>
+      <symbol id="arms-back" viewBox="0 0 700 1000">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M242 306 L132 206 L286 138" stroke="url(#arm)" stroke-width="84"/>
+          <path d="M458 306 L568 206 L414 138" stroke="url(#arm)" stroke-width="84"/>
+          <path d="M208 334 L102 236 Q86 212 98 186" stroke="#fff" stroke-width="6"/><path d="M492 334 L598 236 Q614 212 602 186" stroke="#ff9bd0" stroke-width="7"/>
+          <path d="M160 196 Q172 218 164 236 M540 196 Q528 218 536 236 M226 262 Q240 280 236 300 M474 262 Q460 280 464 300" stroke="#5a6bb0" stroke-width="7" opacity=".6"/>
+        </g>
+        <circle cx="282" cy="140" r="34" fill="url(#skin)"/><circle cx="418" cy="140" r="34" fill="url(#skin)"/>
+      </symbol>
+    </svg>
+
+    <!-- 5 navy again: under everything, revealed at the end -->
+    <div id="s5" class="scene navy"><div class="cam">
+      <div class="bg"></div><div class="panel"></div><div class="island"></div><div class="floor"></div>
+      <div id="t5a" class="line small" style="top:290px">You are</div>
+      <div id="t5b" class="line hero" style="top:372px;font-size:420px">Free</div>
+      <svg id="f5" class="figure" viewBox="0 0 700 1000" data-layout-allow-overlap data-layout-allow-occlusion><g class="chest"><use href="#p-body"/><use href="#arms-back"/></g>
+        <g class="head"><use href="#p-head"/><path d="M306 148 Q317 136 328 148 M372 148 Q383 136 394 148 M298 110 Q316 100 336 107 M364 107 Q384 100 402 110" stroke="#17102a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M320 192 Q350 200 380 192 Q374 222 350 222 Q326 222 320 192Z" fill="#fff" stroke="#5a2418" stroke-width="5" stroke-linejoin="round"/></g></svg>
+      <svg id="badge" viewBox="0 0 230 230" style="overflow:visible"><path d="M115 8 A98 98 0 1 1 60 188 L28 216 L38 172 A98 98 0 0 1 115 8Z" fill="#fff"/><path id="tick" d="M72 108 L104 140 L162 74" fill="none" stroke="#1546d8" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div id="tag5" class="tag" style="left:64px;top:1070px">1 hour back</div>
+      <div id="chip5" class="chip" style="left:800px;top:1010px"><b id="left5">9</b>calls</div>
+    </div></div>
+
+    <div id="s4" class="scene"><div class="cam">
+      <div class="bg"></div>
+      <div id="t4a" class="line small" style="top:262px">Cancel one call,</div>
+      <div id="t4b" class="line small" style="top:380px">get an hour <em>back</em></div>
+      <svg id="clock" viewBox="0 0 700 700">
+        <circle cx="350" cy="350" r="308" fill="#fff4e2"/>
+        <circle id="wedge" cx="350" cy="350" r="140" fill="none" stroke="#ffb14d" stroke-width="280" stroke-dasharray="0 2000" transform="rotate(-90 350 350)"/>
+        <g id="ticks" stroke="#431303" stroke-linecap="round"></g>
+        <path d="M350 350 L250 292" stroke="#431303" stroke-width="26" stroke-linecap="round"/>
+        <g id="hand"><path d="M350 390 V130" stroke="#d8430c" stroke-width="16" stroke-linecap="round"/></g>
+        <circle cx="350" cy="350" r="24" fill="#431303"/>
+        <circle cx="350" cy="350" r="308" fill="none" stroke="#fff" stroke-width="16"/>
+      </svg>
+      <div id="sync" class="card" data-layout-allow-overlap data-layout-allow-occlusion><u>1 hour</u>Weekly sync<i id="strike"></i></div>
+    </div></div>
+
+    <div id="s3" class="scene"><div class="cam">
+      <div class="bg"></div>
+      <div class="boke" style="left:-60px;top:-80px;width:420px;height:300px;opacity:.7"></div><div class="boke" style="left:560px;top:-120px;width:600px;height:300px;opacity:.6"></div>
+      <div id="t3a" class="line small" style="top:262px">More meetings mean</div>
+      <div id="t3b" class="line small" style="top:380px">more <em>follow-ups</em></div>
+      <div id="px" data-layout-ignore></div>
+      <div id="pack" class="fx"><canvas id="ball" width="700" height="700"></canvas><div class="ring" id="ring"></div></div>
+      <div id="cards" class="fx" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow></div>
+      <div class="grain" id="grain"></div>
+    </div></div>
+
+    <div id="s2" class="scene"><div class="cam">
+      <div class="bg"></div><div class="heat" id="heat"></div>
+      <svg class="fx" viewBox="0 0 1080 1920"><path id="zig" d="M-80 560 L90 500 L210 690 L330 610 L470 830 L600 740 L760 960 L1160 1240" fill="none" stroke="#56627e" stroke-width="54" stroke-linejoin="round" stroke-linecap="round" style="filter:blur(12px);opacity:0"/></svg>
+      <div class="tile" id="tile"></div>
+      <svg class="fx" viewBox="0 0 1080 1920" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
+        <g id="arrow"><path id="shaft" d="M-900 690 H680"/><path id="head" d="M560 570 L680 690 L560 810"/></g></svg>
+      <svg class="fx" viewBox="0 0 1080 1920"><ellipse id="shock" cx="540" cy="1190" rx="300" ry="60" fill="none" stroke="#ff6a5a" stroke-width="14" opacity="0"/></svg>
+      <div id="t2a" class="line small" style="top:262px">Your best work is</div>
+      <div id="t2b" class="line hero" style="top:1230px;font-size:262px">Stalled</div>
+    </div></div>
+
+    <div id="s1" class="scene navy" style="opacity:1"><div class="cam">
+      <div class="bg"></div><div class="panel"></div><div class="island"></div><div class="floor"></div>
+      <div id="t1a" class="line small" style="top:306px">You are</div>
+      <div id="t1b" class="line hero" style="top:414px;font-size:356px">Busy</div>
+      <svg class="fx" viewBox="0 0 1080 1920"><path id="squig" d="M770 372 q22 -44 40 0 t40 0 t40 0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>
+      <svg id="f1" class="figure" viewBox="0 0 700 1000" data-layout-allow-overlap data-layout-allow-occlusion><g class="chest"><use href="#p-body"/><use href="#arms-phone"/></g>
+        <g class="head"><use href="#p-head"/><g class="eyes" fill="#17102a"><ellipse cx="317" cy="146" rx="6" ry="8"/><ellipse cx="383" cy="146" rx="6" ry="8"/></g><path d="M298 114 L336 104 M364 104 L402 114 M330 206 Q350 196 370 206" stroke="#17102a" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+        <ellipse class="lit" cx="350" cy="430" rx="190" ry="250" fill="url(#lit)" opacity=".3" style="mix-blend-mode:screen"/></svg>
+      <div id="tag1" class="tag" style="left:70px;top:960px"><span id="tagtxt">Fully booked</span></div>
+      <div id="chip1" class="chip" style="left:790px;top:900px"><b id="n1">6</b>calls</div>
+    </div></div>
+
+    <svg class="fx" viewBox="0 0 1080 1920" data-layout-ignore><path id="esc" d="M330 1006 C190 1006 60 850 -30 960 C-150 1110 60 1400 300 1330 C560 1250 760 1080 1300 1060" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" opacity="0"/></svg>
+  </div>
+<!--SFX-->
+</div>
+<script src="assets/morphreel.js"></script>
+<script>
+  window.__timelines = window.__timelines || {};
+  const { $, hash, resolve, drift, pop, run, pixels, moss } = MR;
+  const tl = gsap.timeline({ paused: true });
+  const b = (n) => n * 0.48784; // 123 bpm, the music's beat
+  const cut = (from, to, at) => tl.set(from, { opacity: 0 }, at).set(to, { opacity: 1 }, at);
+
+  // 1 NAVY: blurred pull-back, words, then the tag comes loose
+  tl.fromTo("#s1 .cam", { scale: 1.7, filter: "blur(22px)" }, { scale: 1.06, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 0);
+  drift(tl, "#s1 .cam", 0.6, b(10.6), [1.06, 1]);
+  resolve(tl, "#t1a", [b(0.4), b(0.9)]);
+  resolve(tl, "#t1b", [b(1.7)], { blur: 40, scale: 1.4 });
+  tl.fromTo("#squig", { opacity: 0, strokeDasharray: "0 400" }, { opacity: 1, strokeDasharray: "200 400", duration: 0.5, ease: "power2.out" }, b(3.2));
+  pop(tl, "#tag1", b(4), 1, -5); pop(tl, "#chip1", b(5), 1, 9);
+  // FIGURE LIFE: breathing, blinks, phone light; calls climb on the beat
+  tl.to("#f1 .chest", { scaleY: 1.014, svgOrigin: "350 640", duration: 0.7, yoyo: true, repeat: 7, ease: "sine.inOut" }, 0)
+    .fromTo("#f1 .head", { rotation: -3, svgOrigin: "350 230" }, { rotation: 5, y: 6, svgOrigin: "350 230", duration: b(10), ease: "sine.inOut" }, 0);
+  [2.6, 6.4, 8.4].forEach((t) => tl.to("#f1 .eyes", { scaleY: 0.1, svgOrigin: "350 147", duration: 0.07, yoyo: true, repeat: 1 }, b(t)));
+  [5, 6, 7, 8].forEach((t, i) => {
+    tl.fromTo("#f1 .lit", { opacity: 0.85 }, { opacity: 0.3, duration: b(0.9), ease: "power2.out", immediateRender: false }, b(t));
+    if (i) tl.set("#n1", { textContent: 6 + i }, b(t)).fromTo("#n1", { scale: 1.5 }, { scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, b(t));
+  });
+  tl.to("#tagtxt", { opacity: 0, duration: 0.16 }, b(9.2))
+    .to("#tag1", { backgroundColor: "#ffffff", duration: 0.16 }, b(9.2))
+    .to("#tag1", { scaleY: 0.48, scaleX: 0.9, rotation: 0, duration: 0.24, ease: "power2.in" }, b(9.3)).set("#tag1", { opacity: 0 }, b(9.85));
+  run(tl, "#esc", [[b(9.8), 0, 0.12], [b(10.4), 0.22, 0.42], [b(11), 0.5, 0.78], [b(11.5), 0.86, 1]]);
+  tl.set("#esc", { opacity: 0 }, b(11.5))
+    .to("#s1 .cam", { x: -1300, scale: 1.25, filter: "blur(30px)", duration: b(0.9), ease: "power3.in" }, b(10.6));
+
+  // 2 BLACK to RED: the streak becomes an arrow, the arrow turns down
+  cut("#s1", "#s2", b(11.5));
+  drift(tl, "#s2 .cam", b(11.5), b(23), [1.1, 1]);
+  tl.fromTo("#tile", { opacity: 0, scale: 0.7, filter: "blur(20px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, b(11.5));
+  run(tl, "#shaft", [[b(11.5), 0.3, 0.62], [b(12), 0.6, 0.9], [b(12.6), 0.8, 1]]);
+  tl.fromTo("#head", { opacity: 0, scale: 0.2, svgOrigin: "680 690" }, { opacity: 1, scale: 1, svgOrigin: "680 690", duration: 0.28, ease: "back.out(2)" }, b(12.4));
+  resolve(tl, "#t2a", [13, 13.5, 14, 14.5].map(b), { blur: 14 });
+  tl.to("#zig", { opacity: 0.8, duration: 0.5 }, b(13.6))
+    .to("#arrow", { rotation: 58, svgOrigin: "540 690", duration: b(1.2), ease: "power2.inOut" }, b(15))
+    .to("#arrow", { rotation: 50, svgOrigin: "540 690", duration: b(0.8), ease: "sine.inOut" }, b(16.2))
+    .to("#shaft, #head", { keyframes: { stroke: ["#ffffff", "#ff9d86", "#ff2f2f"] }, duration: b(2.4), ease: "none" }, b(15))
+    .to("#zig", { stroke: "#e02424", duration: b(2) }, b(15.4)).to("#heat", { opacity: 1, duration: b(2.4) }, b(15.2))
+    .to("#tile", { borderColor: "#ff5a4a", duration: b(2) }, b(15.4));
+  // the arrow drops out of the tile and the word takes the hit
+  tl.to("#arrow", { rotation: 90, y: 330, svgOrigin: "540 690", duration: 0.13, ease: "power3.in" }, b(17) - 0.13)
+    .to("#tile", { rotation: -7, y: 26, duration: 0.5, ease: "back.out(3)" }, b(17))
+    .fromTo("#shock", { opacity: 1, scale: 0.3, svgOrigin: "540 1190" }, { opacity: 0, scale: 1.9, svgOrigin: "540 1190", duration: 0.6, ease: "power3.out", immediateRender: false }, b(17))
+    .to("#s2 .cam", { keyframes: { y: [0, 34, -20, 10, 0] }, duration: 0.34, ease: "none" }, b(17));
+  resolve(tl, "#t2b", [b(17)], { blur: 30, scale: 1.25 });
+  tl.fromTo("#t2b", { scaleY: 0.62 }, { scaleY: 1, transformOrigin: "50% 100%", duration: 0.5, ease: "elastic.out(1,.45)", immediateRender: false }, b(17));
+  tl.to("#shaft, #head", { stroke: "#ffffff", duration: 0.4 }, b(20.4)).to("#heat", { opacity: 0.2, duration: 0.6 }, b(20.4))
+    .to("#t2a, #t2b", { opacity: 0, filter: "blur(20px)", duration: 0.35 }, b(21));
+
+  // 3 GREEN: the arrow is swallowed by the ball, tasks crowd in
+  const jobs = "High:Send the recap|Low:Book part two|Medium:Share the deck|High:Reply to all|Low:Find the link|High:Chase an answer|Medium:Write it up|Low:Move the date|High:Update the doc|Medium:Add an agenda|Low:Check in again|High:Ask who owns it|Medium:Fix the invite|High:Plan a catch-up".split("|");
+  const spots = [[70, 900], [626, 1060], [80, 1220], [600, 740], [110, 580], [636, 1380], [84, 1540], [580, 580], [80, 740], [630, 900], [90, 1060], [590, 1220], [80, 1380], [620, 1540]];
+  moss("#ball");
+  tl.fromTo("#s3", { opacity: 0 }, { opacity: 1, duration: b(1.3), ease: "power1.in" }, b(21.4)).set("#s2", { opacity: 0 }, b(24));
+  $("#film").insertBefore($("#s2"), $("#s3")); // green fades in over black
+  tl.to("#arrow", { scale: 0.35, opacity: 0, svgOrigin: "540 690", duration: b(1.3), ease: "power2.in" }, b(21.5));
+  drift(tl, "#s3 .cam", b(21.4), b(38.2), [1.02, 1.08]);
+  tl.fromTo("#ball", { scale: 1.5, rotation: -30, filter: "blur(24px) brightness(2)" }, { scale: 1, rotation: 0, filter: "blur(0px) brightness(1)", duration: b(2.2), ease: "power2.out" }, b(21.4))
+    .to("#ball", { scale: 0.82, rotation: 14, duration: b(14), ease: "none" }, b(23.6))
+    .fromTo("#ring", { scale: 2.6, opacity: 0 }, { scale: 1, opacity: 1, duration: b(2.4), ease: "power3.out" }, b(21.8))
+    .to("#ring", { scale: 0.86, duration: b(13.8), ease: "none" }, b(24.2));
+  pixels(tl, "#px", b(22.8));
+  resolve(tl, "#t3a", [24, 25, 26].map(b)); resolve(tl, "#t3b", [b(27), b(28)]);
+  const at = [30, 31, 31.8, 32.5, 33.1, 33.6, 34.1, 34.5, 34.9, 35.2, 35.5, 35.8, 36.1, 36.4];
+  jobs.forEach((j, i) => {
+    const [lvl, txt] = j.split(":"), c = document.createElement("div"), [x, y] = spots[i];
+    c.className = "card"; c.id = "c" + i; c.style.left = x + "px"; c.style.top = y + "px";
+    c.innerHTML = `<u class="${lvl}">${lvl}</u>${txt}`; $("#cards").append(c);
+    pop(tl, c, b(at[i]) - 0.04, 1.06 - i * 0.016, (hash(i, 8) - 0.5) * 16);
+    tl.to(c, { x: 360 - x, y: 922 - y, scale: 0, rotation: 60 * (i % 2 ? 1 : -1), duration: b(0.75), ease: "power3.in" }, b(38.1) + hash(i, 9) * 0.12);
+  });
+  // grey negative hit: three hard frames of whip, then back
+  tl.set("#s3 .cam", { filter: "grayscale(1) invert(1) contrast(1.5) blur(0px)", x: 90 }, b(36.8)).set("#grain", { opacity: 0.9 }, b(36.8))
+    .to("#s3 .cam", { x: -90, duration: 0.2, ease: "none" }, b(36.8))
+    .set("#s3 .cam", { filter: "none", x: 0 }, b(36.8) + 0.2).set("#grain", { opacity: 0 }, b(36.8) + 0.2);
+
+  // 4 AMBER: the ball flips into a clock, one call is cancelled, an hour comes back
+  for (let i = 0; i < 12; i++) $("#ticks").insertAdjacentHTML("beforeend", `<path d="M350 66 V${i % 3 ? 88 : 104}" stroke-width="${i % 3 ? 9 : 16}" transform="rotate(${i * 30} 350 350)"/>`);
+  tl.to("#ball", { scale: 0.62, filter: "blur(0px) brightness(2.4)", duration: b(0.9), ease: "power2.in" }, b(38.3)).to("#ring", { scale: 0.68, duration: b(0.9), ease: "power2.in" }, b(38.3));
+  tl.set("#s4", { opacity: 1 }, b(39.1)).to("#s3", { opacity: 0, duration: b(0.7) }, b(39.1));
+  drift(tl, "#s4 .cam", b(39.1), b(48.4), [1.08, 1]);
+  tl.fromTo("#clock", { scale: 0.53, y: -60, rotation: -50 }, { scale: 1, y: 0, rotation: 0, duration: b(1.6), ease: "back.out(1.5)" }, b(39.1));
+  resolve(tl, "#t4a", [39.5, 40, 40.5].map(b));
+  pop(tl, "#sync", b(41), 1.2, -4);
+  tl.fromTo("#strike", { scaleX: 0 }, { scaleX: 1, transformOrigin: "0 50%", duration: 0.2, ease: "power3.out" }, b(42.5))
+    .to("#sync", { y: 800, rotation: 26, opacity: 0, duration: b(1.1), ease: "power2.in" }, b(43));
+  resolve(tl, "#t4b", [43.4, 43.8, 44.2, 45].map(b));
+  tl.to("#hand", { rotation: 360, svgOrigin: "350 350", duration: b(2.4), ease: "power2.inOut" }, b(43.2))
+    .to("#wedge", { strokeDasharray: "880 2000", duration: b(2.4), ease: "power2.inOut" }, b(43.2))
+    .to("#clock", { keyframes: { scale: [1, 1.07, 1] }, duration: 0.4, ease: "power2.out" }, b(45.6));
+
+  // 5 NAVY: the clock shrinks into the badge, the opening line returns with the answer
+  $("#film").insertBefore($("#s5"), $("#s4"));
+  tl.set("#s5", { opacity: 1 }, b(48)).to("#t4a, #t4b", { opacity: 0, filter: "blur(20px)", duration: 0.3 }, b(47.9))
+    .to("#s4 .bg", { opacity: 0, duration: b(1) }, b(48.3))
+    .to("#clock", { x: -335, y: -265, scale: 0.248, rotation: -20, duration: b(1.8), ease: "power3.inOut" }, b(48.4))
+    .set("#s4", { opacity: 0 }, b(50.9));
+  tl.fromTo("#s5 .cam", { scale: 1.4, filter: "blur(26px)" }, { scale: 1.05, filter: "blur(0px)", duration: b(1.7), ease: "power3.out" }, b(48.3));
+  drift(tl, "#s5 .cam", b(50), 30, [1.05, 1]);
+  resolve(tl, "#t5a", [b(49.6), b(50.2)]);
+  pop(tl, "#badge", b(50.7), 1, -6);
+  tl.fromTo("#tick", { opacity: 0, strokeDasharray: "0 300" }, { opacity: 1, strokeDasharray: "150 300", duration: 0.3, ease: "power2.out" }, b(51.2));
+  resolve(tl, "#t5b", [b(51.7)], { blur: 44, scale: 1.4 });
+  pop(tl, "#tag5", b(53.5), 1, -5);
+  pop(tl, "#chip5", b(55), 1, 9);
+  tl.set("#left5", { textContent: 8 }, b(56.5)).fromTo("#left5", { scale: 1.7 }, { scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, b(56.5))
+    .to("#f5 .chest", { scaleY: 1.022, svgOrigin: "350 640", duration: 1.1, yoyo: true, repeat: 4, ease: "sine.inOut" }, b(50))
+    .fromTo("#f5 .head", { rotation: 4, svgOrigin: "350 230" }, { rotation: -5, y: -6, svgOrigin: "350 230", duration: b(6), ease: "sine.inOut" }, b(50));
+
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
