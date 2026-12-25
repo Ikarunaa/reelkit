@@ -19,9 +19,23 @@ You need [Claude Code](https://claude.com/claude-code) and [Git](https://git-scm
    git clone https://github.com/Ikarunaa/reel-styles.git "$HOME/.claude/skills/reel-styles"
    ```
 
-2. Start a new Claude Code session in the folder where you want your videos.
+2. Add the four style names to the `/` menu.
 
-3. Ask Claude:
+   Mac:
+
+   ```
+   cp -R "$HOME/.claude/skills/reel-styles/styles/" "$HOME/.claude/skills/"
+   ```
+
+   Windows (PowerShell):
+
+   ```
+   Copy-Item "$HOME/.claude/skills/reel-styles/styles/*" "$HOME/.claude/skills/" -Recurse -Force
+   ```
+
+3. Start a new Claude Code session in the folder where you want your videos.
+
+4. Ask Claude:
 
    > Check what the reel-styles skill needs and help me install it.
 
@@ -57,7 +71,17 @@ sh "$HOME/.claude/skills/reel-styles/scripts/check_setup.sh"
 
 ## Use
 
-Ask for a video in plain words:
+Type `/reel-styles` and pick a name, then add your topic:
+
+| Name | What it does |
+|---|---|
+| `/reel-styles` | helps you choose a look |
+| `/reel-styles-lime-pixel` | goes straight to lime pixel |
+| `/reel-styles-blob-crew` | goes straight to blob crew |
+| `/reel-styles-crimson-pixel` | goes straight to crimson pixel |
+| `/reel-styles-morph-world` | goes straight to morph world |
+
+Or ask in plain words:
 
 > Make a 30-second lime pixel reel about three mistakes people make when editing reels.
 
@@ -68,6 +92,8 @@ Not sure which look? Describe your topic and Claude suggests one.
 ```
 git -C "$HOME/.claude/skills/reel-styles" pull
 ```
+
+Then repeat install step 2 to refresh the style names.
 
 ## Notes
 
