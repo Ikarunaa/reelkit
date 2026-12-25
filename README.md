@@ -99,6 +99,7 @@ Then repeat install step 2 to refresh the style names.
 
 - Tested on a Mac. Not yet tested on Windows.
 - The music and sound effects are not included as separate files. Check their licences before you publish a video.
-- The licence of the music in the crimson pixel sample is unconfirmed: don't republish that clip with its track.
+- The music in the four sample clips is "House Vibez" by Lily J, from [Mixkit](https://mixkit.co/license/), under its Stock Music Free License.
+- The crimson pixel sample also uses a short pop effect whose source is unconfirmed. Don't reuse that clip's audio commercially.
 - The pixel font has its own licence: [OFL.txt](assets/lime-pixel/assets/fonts/OFL.txt).
 - This replaces the four separate skills (`lime-pixel-reel`, `blob-crew-reel`, `crimson-pixel-reel`, `morph-world-reel`). You only need this one.
