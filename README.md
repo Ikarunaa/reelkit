@@ -1,4 +1,4 @@
-# reel-styles
+# reelkit
 
 A Claude Code skill that makes vertical reels (1080x1920) in four looks. Each comes with a working 30-second template.
 
@@ -16,7 +16,7 @@ You need [Claude Code](https://claude.com/claude-code) and [Git](https://git-scm
 1. Open a terminal (PowerShell on Windows) and run:
 
    ```
-   git clone https://github.com/Ikarunaa/reel-styles.git "$HOME/.claude/skills/reel-styles"
+   git clone https://github.com/Ikarunaa/reelkit.git "$HOME/.claude/skills/reelkit"
    ```
 
 2. Add the four style names to the `/` menu.
@@ -24,20 +24,20 @@ You need [Claude Code](https://claude.com/claude-code) and [Git](https://git-scm
    Mac:
 
    ```
-   cp -R "$HOME/.claude/skills/reel-styles/styles/" "$HOME/.claude/skills/"
+   cp -R "$HOME/.claude/skills/reelkit/styles/" "$HOME/.claude/skills/"
    ```
 
    Windows (PowerShell):
 
    ```
-   Copy-Item "$HOME/.claude/skills/reel-styles/styles/*" "$HOME/.claude/skills/" -Recurse -Force
+   Copy-Item "$HOME/.claude/skills/reelkit/styles/*" "$HOME/.claude/skills/" -Recurse -Force
    ```
 
 3. Start a new Claude Code session in the folder where you want your videos.
 
 4. Ask Claude:
 
-   > Check what the reel-styles skill needs and help me install it.
+   > Check what the reelkit skill needs and help me install it.
 
    Claude lists what is missing and asks before it installs anything. You run the HyperFrames command yourself.
 
@@ -66,20 +66,20 @@ It also uses two skills by other authors. Install these after Node.js:
 Open a new terminal and a new Claude Code session after installing. To check the setup yourself on a Mac:
 
 ```
-sh "$HOME/.claude/skills/reel-styles/scripts/check_setup.sh"
+sh "$HOME/.claude/skills/reelkit/scripts/check_setup.sh"
 ```
 
 ## Use
 
-Type `/reel-styles` and pick a name, then add your topic:
+Type `/reelkit` and pick a name, then add your topic:
 
 | Name | What it does |
 |---|---|
-| `/reel-styles` | helps you choose a look |
-| `/reel-styles-lime-pixel` | goes straight to lime pixel |
-| `/reel-styles-blob-crew` | goes straight to blob crew |
-| `/reel-styles-crimson-pixel` | goes straight to crimson pixel |
-| `/reel-styles-morph-world` | goes straight to morph world |
+| `/reelkit` | helps you choose a look |
+| `/reelkit-lime-pixel` | goes straight to lime pixel |
+| `/reelkit-blob-crew` | goes straight to blob crew |
+| `/reelkit-crimson-pixel` | goes straight to crimson pixel |
+| `/reelkit-morph-world` | goes straight to morph world |
 
 Or ask in plain words:
 
@@ -90,7 +90,7 @@ Not sure which look? Describe your topic and Claude suggests one.
 ## Update
 
 ```
-git -C "$HOME/.claude/skills/reel-styles" pull
+git -C "$HOME/.claude/skills/reelkit" pull
 ```
 
 Then repeat install step 2 to refresh the style names.

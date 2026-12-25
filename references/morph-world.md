@@ -1,6 +1,6 @@
 # Morph World Reel
 
-`assets/morph-world/` and `scripts/` are inside the `reel-styles` skill folder. Other `assets/` paths are inside your
+`assets/morph-world/` and `scripts/` are inside the `reelkit` skill folder. Other `assets/` paths are inside your
 copy of the template, unless the text names another skill. The setup check is in `SKILL.md`.
 
 One sentence told across five colour worlds, with no plain cuts between them. A single object is always on

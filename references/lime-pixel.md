@@ -1,6 +1,6 @@
 # Lime pixel reel
 
-`assets/lime-pixel/` and `scripts/` are inside the `reel-styles` skill folder. Other `assets/` paths are inside your
+`assets/lime-pixel/` and `scripts/` are inside the `reelkit` skill folder. Other `assets/` paths are inside your
 copy of the template, unless the text names another skill. The setup check is in `SKILL.md`.
 
 One endless white canvas, one accent colour, pixel-edged type, and a camera that never cuts. The

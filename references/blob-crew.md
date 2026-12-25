@@ -1,6 +1,6 @@
 # Blob crew reel
 
-`assets/blob-crew/` and `scripts/` are inside the `reel-styles` skill folder. Other `assets/` paths are inside your
+`assets/blob-crew/` and `scripts/` are inside the `reelkit` skill folder. Other `assets/` paths are inside your
 copy of the template, unless the text names another skill. The setup check is in `SKILL.md`.
 
 One quiet canvas, one person who never leaves the chair, and mascots that do all the work around them.

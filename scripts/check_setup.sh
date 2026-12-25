@@ -1,5 +1,5 @@
 #!/bin/sh
-# Lists what reel-styles needs and does not find. Reads only; installs nothing.
+# Lists what reelkit needs and does not find. Reads only; installs nothing.
 # Exit 0: all found. Exit 1: something is missing.
 missing=0
 ok()   { echo "OK       $1"; }

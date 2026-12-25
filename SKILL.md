@@ -1,5 +1,5 @@
 ---
-name: reel-styles
+name: reelkit
 description: >-
   Make vertical 30-second reels, shorts and TikToks in one of four ready-made looks, built in code with
   HyperFrames. Lime pixel: white canvas, pixel type, one acid-lime accent, whip camera. Blob crew: pale
@@ -12,7 +12,7 @@ description: >-
   or check what this skill needs.
 ---
 
-# Reel styles
+# Reelkit
 
 Four looks, one workflow. Pick the look, check the setup, then follow that look's own guide.
 
@@ -37,7 +37,7 @@ This skill needs other tools, and a new user may have none of them. Before anyth
 from the user's project folder:
 
 ```bash
-sh ~/.claude/skills/reel-styles/scripts/check_setup.sh
+sh ~/.claude/skills/reelkit/scripts/check_setup.sh
 ```
 
 If everything is `OK`, say nothing about it and go to the chosen guide. A skill marked `MISSING` that is in

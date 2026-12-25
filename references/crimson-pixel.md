@@ -1,6 +1,6 @@
 # Crimson pixel reel
 
-`assets/crimson-pixel/` and `scripts/` are inside the `reel-styles` skill folder. Other `assets/` paths are inside your
+`assets/crimson-pixel/` and `scripts/` are inside the `reelkit` skill folder. Other `assets/` paths are inside your
 copy of the template, unless the text names another skill. The setup check is in `SKILL.md`.
 
 A short hook-to-payoff reel: one white object in a red room, one word at a time, cut on the beat.
